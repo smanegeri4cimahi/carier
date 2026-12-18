@@ -1,0 +1,71 @@
+// GANTI dengan URL Web App Apps Script kamu (yang berakhiran /exec)
+    const API_URL = "https://script.google.com/macros/s/AKfycbx_IHppk7YCo7dN4gpbFEV0BVruCJafW_yB7TzPBeDXyqqZfUuddAnBzvvrfP9qoZoGFg/exec";
+
+    function loadDashboardData(showLoader = false) {
+      if (showLoader) {
+        document.getElementById('loadingBanner').classList.remove('hidden');
+        document.getElementById('iconRefresh').classList.add('animate-spin');
+      }
+
+      fetch(API_URL)
+        .then(res => res.json())
+        .then(data => {
+          if (showLoader) {
+            document.getElementById('loadingBanner').classList.add('hidden');
+            document.getElementById('iconRefresh').classList.remove('animate-spin');
+          }
+          if (!data || !data.records) return;
+
+          const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          document.getElementById('lastUpdateText').innerText = `Sync: ${nowStr}`;
+
+          const newHash = `${data.totalSiswa}_${data.totalPortofolio}_${data.records.length}_${(data.records[0] && data.records[0].waktu) || ''}`;
+          if (!showLoader && newHash === lastDataHash) return;
+          lastDataHash = newHash;
+
+          if (data.bgUrl && data.bgUrl.trim() !== "") {
+            document.body.style.background = `linear-gradient(rgba(224,231,255,0.45), rgba(243,232,255,0.45)), url("${data.bgUrl.trim()}")`;
+            document.body.style.backgroundSize = 'cover';
+            document.body.style.backgroundAttachment = 'fixed';
+          }
+          if (data.logoUrl && data.logoUrl.trim() !== "") {
+            const img = document.getElementById('imgLogoTop');
+            const fb = document.getElementById('fallbackLogoTop');
+            img.src = data.logoUrl.trim();
+            img.classList.remove('hidden');
+            fb.classList.add('hidden');
+          }
+
+          allRecords = data.records || [];
+          document.getElementById('statTotal').innerText = data.totalSiswa || allRecords.length;
+          document.getElementById('statPorto').innerText = data.totalPortofolio || 0;
+
+          const jalurEntries = Object.entries(data.jalurCount || {}).sort((a, b) => b[1] - a[1]);
+          document.getElementById('statTopJalur').innerText = jalurEntries.length ? `${jalurEntries[0][0]} (${jalurEntries[0][1]})` : '-';
+
+          const ptnEntries = Object.entries(data.ptnCount || {}).sort((a, b) => b[1] - a[1]);
+          document.getElementById('statTopPTN').innerText = ptnEntries.length ? `${ptnEntries[0][0]} (${ptnEntries[0][1]})` : '-';
+
+          hitungAnalitikDetail(allRecords);
+
+          const selKelas = document.getElementById('bkFilterKelas');
+          const oldVal = selKelas.value;
+          const uniqueKelas = [...new Set(allRecords.map(r => r.kelas))].sort();
+          selKelas.innerHTML = '<option value="ALL">Semua Kelas</option>';
+          uniqueKelas.forEach(k => selKelas.innerHTML += `<option value="${k}">${k}</option>`);
+          if (uniqueKelas.includes(oldVal)) selKelas.value = oldVal;
+
+          const totalPorto = data.totalPortofolio || 0;
+          const totalNonPorto = Math.max(0, (data.totalSiswa || allRecords.length) - totalPorto);
+
+          renderCharts(data.jalurCount || {}, data.ptnCount || {}, data.kelasCount || {}, totalPorto, totalNonPorto);
+          applyFilters(showLoader);
+        })
+        .catch(err => {
+          console.error("Gagal memuat data:", err);
+          if (showLoader) {
+            document.getElementById('loadingBanner').classList.add('hidden');
+            document.getElementById('iconRefresh').classList.remove('animate-spin');
+          }
+        });
+    }
