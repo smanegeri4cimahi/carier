@@ -3,873 +3,1364 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Guru BK - SIMAPEL SMAN 4 Cimahi</title>
+  <title>SIMAPEL SMAN 4 Cimahi</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background:
-        radial-gradient(circle at 8% 12%, rgba(139, 92, 246, 0.30) 0%, transparent 42%),
-        radial-gradient(circle at 92% 18%, rgba(6, 182, 212, 0.28) 0%, transparent 45%),
-        radial-gradient(circle at 48% 88%, rgba(236, 72, 153, 0.20) 0%, transparent 48%),
-        radial-gradient(circle at 20% 70%, rgba(16, 185, 129, 0.18) 0%, transparent 40%),
-        linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 50%, #e0f2fe 100%);
+      background: radial-gradient(circle at 12% 18%, #e0d7ff 0%, transparent 45%),
+                  radial-gradient(circle at 88% 20%, #dbeafe 0%, transparent 48%),
+                  radial-gradient(circle at 75% 85%, #f5d0fe 0%, transparent 45%),
+                  linear-gradient(135deg, #eef2ff 0%, #f3e8ff 50%, #e0e7ff 100%);
       background-attachment: fixed;
       background-size: cover;
+      background-position: center;
     }
+    .hidden { display: none !important; }
 
-    .glass-card {
-      background: rgba(255, 255, 255, 0.40);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
-      box-shadow:
-        0 14px 34px -12px rgba(79, 70, 229, 0.14),
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.85);
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease;
+    .clay-glass {
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 45px -12px rgba(79, 70, 229, 0.14),
+                  inset 0 2px 4px rgba(255, 255, 255, 0.9),
+                  inset 0 -3px 8px rgba(99, 102, 241, 0.06);
     }
-    .glass-card:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.50);
-      box-shadow: 0 20px 42px -12px rgba(79, 70, 229, 0.20), inset 0 1.5px 2px rgba(255, 255, 255, 0.95);
-    }
-
-    .toolbar-glass {
-      background: rgba(255, 255, 255, 0.44);
-      backdrop-filter: blur(32px) saturate(190%);
-      -webkit-backdrop-filter: blur(32px) saturate(190%);
-      border-bottom: 1.5px solid rgba(255, 255, 255, 0.72);
-      box-shadow: 0 10px 28px -12px rgba(30, 41, 59, 0.12);
-    }
-
-    .glass-sub {
-      background: rgba(255, 255, 255, 0.52);
+    .clay-soft {
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.08),
+                  inset 0 1px 2px rgba(255, 255, 255, 0.85);
+    }
+    .clay-sidebar {
+      background: linear-gradient(180deg, rgba(114, 124, 245, 0.86) 0%, rgba(139, 92, 246, 0.84) 100%);
+      backdrop-filter: blur(28px) saturate(170%);
+      -webkit-backdrop-filter: blur(28px) saturate(170%);
+      border-right: 1.5px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 10px 0 35px rgba(79, 70, 229, 0.18),
+                  inset -2px 0 6px rgba(255, 255, 255, 0.35);
+      transition: width 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.3s ease;
     }
 
-    .nav-pill { transition: all 0.25s ease; }
-    .nav-pill.active {
-      background: linear-gradient(135deg, rgba(79, 70, 229, 0.92) 0%, rgba(124, 58, 237, 0.92) 100%);
-      color: #ffffff;
-      box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.45);
-    }
-
-    .btn-grad-primary {
-      background: linear-gradient(135deg, rgba(79, 70, 229, 0.92) 0%, rgba(124, 58, 237, 0.92) 100%);
+    .btn-lux-primary {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
       border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.45);
-      transition: all 0.25s ease;
+      box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.45),
+                  inset 0 1.5px 2px rgba(255, 255, 255, 0.45);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
     }
-    .btn-grad-primary:hover { transform: translateY(-1px) scale(1.02); }
+    .btn-lux-primary:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 30px -6px rgba(79, 70, 229, 0.55),
+                  inset 0 1.5px 3px rgba(255, 255, 255, 0.6);
+    }
+    .btn-lux-primary:active:not(:disabled) { transform: scale(0.96); }
 
-    .btn-grad-emerald {
-      background: linear-gradient(135deg, rgba(5, 150, 105, 0.92) 0%, rgba(13, 148, 136, 0.92) 100%);
+    .btn-lux-emerald {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
       border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.4);
-      transition: all 0.25s ease;
+      box-shadow: 0 10px 24px -6px rgba(5, 150, 105, 0.42),
+                  inset 0 1.5px 2px rgba(255, 255, 255, 0.45);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
     }
-    .btn-grad-emerald:hover { transform: translateY(-1px) scale(1.02); }
+    .btn-lux-emerald:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 30px -6px rgba(5, 150, 105, 0.52);
+    }
+
+    .btn-lux-glass {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 6px 18px -4px rgba(79, 70, 229, 0.12),
+                  inset 0 1.5px 2px rgba(255, 255, 255, 0.95);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.25s ease;
+    }
+    .btn-lux-glass:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.95);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 24px -6px rgba(79, 70, 229, 0.18);
+    }
+    .btn-lux-glass:active:not(:disabled) { transform: scale(0.96); }
+
+    .btn-lux-primary::after, .btn-lux-emerald::after, .btn-lux-glass::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -120%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+    .btn-lux-primary:hover::after, .btn-lux-emerald:hover::after, .btn-lux-glass:hover::after {
+      left: 140%;
+    }
 
     .aesthetic-select, .aesthetic-input {
-      background: rgba(255, 255, 255, 0.58);
-      backdrop-filter: blur(14px);
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      border-radius: 0.85rem;
-      transition: all 0.2s ease;
+      background-color: rgba(255, 255, 255, 0.74);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: 0.95rem;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.05), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      transition: all 0.25s ease;
     }
     .aesthetic-select {
       appearance: none;
-      padding-right: 2.2rem;
+      -webkit-appearance: none;
+      padding-right: 2.3rem;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%234f46e5' stroke-width='2.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 0.7rem center;
-      background-size: 0.95rem;
+      background-position: right 0.75rem center;
+      background-size: 1rem;
+      cursor: pointer;
     }
+    .aesthetic-select:hover, .aesthetic-input:hover { background-color: rgba(255, 255, 255, 0.94); }
     .aesthetic-select:focus, .aesthetic-input:focus {
       outline: none;
-      background: rgba(255, 255, 255, 0.88);
+      background-color: #ffffff;
       border-color: #6366f1;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.16);
     }
 
-    .nice-scroll::-webkit-scrollbar { width: 5px; }
-    .nice-scroll::-webkit-scrollbar-track { background: transparent; }
-    .nice-scroll::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.28); border-radius: 99px; }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+    .jalur-card {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.08), inset 0 2px 3px rgba(255, 255, 255, 0.9);
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
     }
-    .anim-enter { animation: fadeSlideUp 0.4s ease-out both; }
+    .jalur-card:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.88); }
+    .jalur-card.active {
+      border-color: #6366f1;
+      background: rgba(238, 242, 255, 0.94);
+      box-shadow: 0 12px 26px rgba(99, 102, 241, 0.22), inset 0 2px 4px #ffffff;
+    }
+    .jalur-card .icon-box { transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .jalur-card:hover .icon-box {
+      transform: scale(1.12) rotate(-6deg);
+      background: linear-gradient(135deg, #e0e7ff, #ede9fe);
+      color: #4f46e5;
+    }
+    .jalur-card.active .icon-box {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      transform: scale(1.1) rotate(0deg);
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.35);
+      animation: iconPopBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .jalur-card.active .icon-box svg { animation: iconFloat 2.4s ease-in-out infinite; }
+    .jalur-card.active .check-badge { display: flex; }
+
+    @keyframes iconPopBounce {
+      0% { transform: scale(0.8); }
+      60% { transform: scale(1.18) rotate(-5deg); }
+      100% { transform: scale(1.1) rotate(0deg); }
+    }
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
+    }
 
     @media (max-width: 767px) {
       .responsive-table thead { display: none; }
       .responsive-table, .responsive-table tbody, .responsive-table tr, .responsive-table td { display: block; width: 100%; }
       .responsive-table tr {
-        background: rgba(255, 255, 255, 0.58);
-        border: 1.5px solid rgba(255, 255, 255, 0.85);
-        border-radius: 1rem;
-        padding: 0.85rem;
-        margin-bottom: 0.75rem;
+        background: rgba(255, 255, 255, 0.82);
+        border: 1.5px solid rgba(255, 255, 255, 0.95);
+        border-radius: 1.1rem;
+        padding: 0.75rem 0.9rem;
+        margin-bottom: 0.65rem;
       }
       .responsive-table td {
         display: flex;
         justify-content: space-between;
-        align-items: flex-start;
+        align-items: center;
         text-align: right !important;
-        padding: 0.4rem 0 !important;
-        border-bottom: 1px dashed rgba(99, 102, 241, 0.25);
+        padding: 0.35rem 0 !important;
+        border-bottom: 1px dashed rgba(199, 210, 254, 0.7);
       }
-      .responsive-table td:last-child { border-bottom: none; }
+      .responsive-table td:last-child { border-bottom: none; padding-top: 0.55rem !important; justify-content: flex-end; }
       .responsive-table td::before {
         content: attr(data-label);
         font-weight: 700;
         font-size: 0.68rem;
         text-transform: uppercase;
-        color: #4f46e5;
-        margin-right: 0.75rem;
+        color: #6366f1;
         text-align: left;
+        margin-right: 0.75rem;
+        flex-shrink: 0;
       }
     }
   </style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col">
+<body class="text-slate-800 min-h-screen flex">
 
-  <!-- ==================== TOP MENU TOOLBAR ==================== -->
-  <header class="toolbar-glass sticky top-0 z-40 px-4 sm:px-6 py-2.5">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <img id="imgLogoTop" src="https://lh3.googleusercontent.com/d/1M9qCa9EqAn0ANWBTEVAufDcJ4JOhLgA7" alt="Logo" class="w-9 h-9 rounded-full object-cover shadow-md border border-white/80" onerror="this.classList.add('hidden'); document.getElementById('fallbackLogoTop').classList.remove('hidden');">
-        <span id="fallbackLogoTop" class="hidden w-9 h-9 rounded-full bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shadow-md">S4</span>
-        <div>
-          <h1 class="font-extrabold text-sm sm:text-base text-slate-900 leading-tight">SIMAPEL <span class="text-indigo-700">Analytics</span></h1>
-          <p class="text-[10px] font-semibold text-slate-600">Dashboard Guru BK • SMAN 4 Cimahi</p>
+  <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-indigo-950/30 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+  <aside id="appSidebar" class="clay-sidebar fixed lg:sticky top-0 left-0 h-screen w-72 z-50 flex flex-col justify-between p-4 text-white -translate-x-full lg:translate-x-0">
+    <div>
+      <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/25">
+        <div class="flex items-center gap-3 overflow-hidden">
+          <img id="imgLogoSidebar" src="https://lh3.googleusercontent.com/d/1M9qCa9EqAn0ANWBTEVAufDcJ4JOhLgA7" alt="Logo Sekolah" class="w-11 h-11 rounded-full object-cover shrink-0 shadow-md" onerror="this.classList.add('hidden'); document.getElementById('fallbackLogoSidebar').classList.remove('hidden');">
+          <span id="fallbackLogoSidebar" class="hidden w-11 h-11 rounded-full bg-white text-indigo-700 font-extrabold text-sm flex items-center justify-center shrink-0 shadow-md">S4</span>
+          <div class="sidebar-label truncate">
+            <h1 class="font-extrabold text-base text-white leading-tight tracking-wide">SIMAPEL</h1>
+            <p class="text-[11px] font-semibold text-indigo-100 truncate">SMAN 4 Cimahi</p>
+          </div>
         </div>
+        <button onclick="toggleSidebar()" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/35 text-white flex items-center justify-center border border-white/30 transition" title="Perkecil/Perbesar Sidebar">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
 
-      <nav class="glass-sub flex items-center gap-1 p-1 rounded-2xl">
-        <button id="tabBtnOverview" onclick="switchTab('overview')" class="nav-pill active px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
-          <span>Ringkasan & Grafik</span>
-        </button>
-        <button id="tabBtnTable" onclick="switchTab('table')" class="nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 hover:text-indigo-800 flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-          <span>Tabel Rekap Siswa</span>
-        </button>
-      </nav>
+      <div class="sidebar-label mt-4 p-3.5 rounded-2xl bg-white/15 border border-white/25">
+        <p class="text-[10px] uppercase tracking-wider text-indigo-100 font-bold">Portal Peminatan Siswa</p>
+        <p id="sideGreetingName" class="text-xs font-extrabold text-white truncate mt-0.5">Silakan Verifikasi NISN</p>
+      </div>
 
-      <div class="flex items-center gap-2">
-        <button onclick="toggleRealtime()" id="btnLive" title="Klik untuk aktif/nonaktifkan auto-refresh tiap 10 detik" class="glass-sub px-3 py-1.5 rounded-xl text-[11px] font-extrabold text-emerald-700 flex items-center gap-1.5 hover:bg-white/80 transition">
-          <span id="liveDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span id="liveText">Live (10s)</span>
-        </button>
-
-        <button onclick="exportToExcel()" class="btn-grad-emerald text-white text-xs font-bold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          <span class="hidden sm:inline">Export Excel</span>
-        </button>
-        <button onclick="loadDashboardData(true)" id="btnRefresh" class="btn-grad-primary text-white text-xs font-bold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5">
-          <svg id="iconRefresh" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-          <span class="hidden sm:inline">Refresh</span>
-        </button>
+      <div class="mt-5">
+        <p class="sidebar-label text-[10px] font-extrabold text-indigo-100/80 uppercase tracking-wider px-2 mb-2.5">Tahapan Pengisian</p>
+        <div class="space-y-2 text-xs">
+          <div id="sideStep1" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-white text-indigo-900 font-extrabold shadow-md">
+            <span class="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px] shrink-0">1</span>
+            <span class="sidebar-label truncate">Verifikasi NISN</span>
+          </div>
+          <div id="sideStep2" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-white/85 font-semibold">
+            <span class="w-5 h-5 rounded-full bg-white/25 text-white flex items-center justify-center text-[10px] shrink-0">2</span>
+            <span class="sidebar-label truncate">Kontak & Medsos</span>
+          </div>
+          <div id="sideStep3" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-white/85 font-semibold">
+            <span class="w-5 h-5 rounded-full bg-white/25 text-white flex items-center justify-center text-[10px] shrink-0">3</span>
+            <span class="sidebar-label truncate">Pilih Jalur Masuk</span>
+          </div>
+          <div id="sideStep4" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-white/85 font-semibold">
+            <span class="w-5 h-5 rounded-full bg-white/25 text-white flex items-center justify-center text-[10px] shrink-0">4</span>
+            <span class="sidebar-label truncate">Kampus & Prodi</span>
+          </div>
+          <div id="sideStep5" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-white/85 font-semibold">
+            <span class="w-5 h-5 rounded-full bg-white/25 text-white flex items-center justify-center text-[10px] shrink-0">5</span>
+            <span class="sidebar-label truncate">Bukti Simpan</span>
+          </div>
+        </div>
       </div>
     </div>
-  </header>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex-1">
-
-    <div id="loadingBanner" class="glass-card mb-4 p-3 rounded-2xl text-indigo-900 text-xs font-bold flex items-center gap-2.5 hidden">
-      <svg class="w-4 h-4 animate-spin text-indigo-700" fill="none" viewBox="0 0 24 24">
-        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-      </svg>
-      <span>Memuat data peminatan terbaru dari Google Sheets...</span>
+    <div class="sidebar-label p-3.5 rounded-2xl bg-white/15 border border-white/25 text-[11px] text-indigo-50">
+      <p class="font-bold text-white mb-0.5">Pusat Layanan BK</p>
+      <p class="leading-relaxed opacity-90">Apabila NISN tidak terdaftar atau terdapat ketidaksesuaian data rapor, hubungi Guru BK kelasmu.</p>
     </div>
+  </aside>
 
-    <!-- ==================== TAB 1: RINGKASAN & GRAFIK ==================== -->
-    <section id="sectionOverview" class="space-y-4 anim-enter">
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="clay-glass sticky top-0 z-30 px-4 py-3 flex items-center justify-between lg:hidden">
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleSidebar()" class="btn-lux-primary w-9 h-9 rounded-xl text-white flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <span class="font-extrabold text-sm text-slate-900">SIMAPEL SMAN 4 Cimahi</span>
+      </div>
+      <span class="text-[11px] font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Portal Siswa</span>
+    </header>
 
-      <!-- Baris 1: 4 KPI Utama -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div class="glass-card p-4 rounded-2xl flex items-start justify-between">
-          <div>
-            <p class="text-[10px] font-bold text-slate-600 uppercase tracking-wider">Total Siswa</p>
-            <h3 id="statTotal" class="text-2xl font-extrabold text-indigo-700 mt-0.5">0</h3>
-            <p class="text-[10px] text-slate-600" id="lastUpdateText">Belum sinkron</p>
+    <main id="viewSiswa" class="max-w-4xl w-full mx-auto px-4 py-6 flex-1">
+      <div id="activeStudentBar" class="clay-glass mb-5 px-4 py-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-indigo-600 hidden">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
           </div>
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center shadow-sm">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <div>
+            <p class="text-[10px] font-extrabold text-indigo-600 uppercase tracking-wider">Sedang Mengisi Data Peminatan</p>
+            <div class="flex flex-wrap items-center gap-2 mt-0.5">
+              <strong id="barNamaSiswa" class="text-sm sm:text-base font-extrabold text-slate-900">-</strong>
+              <span id="barKelasSiswa" class="bg-indigo-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">-</span>
+              <span id="barNisnSiswa" class="text-xs font-semibold text-slate-500">NISN: -</span>
+            </div>
           </div>
         </div>
-
-        <div class="glass-card p-4 rounded-2xl flex items-start justify-between">
-          <div>
-            <p class="text-[10px] font-bold text-slate-600 uppercase tracking-wider">Wajib Portofolio</p>
-            <h3 id="statPorto" class="text-2xl font-extrabold text-amber-600 mt-0.5">0</h3>
-            <p class="text-[10px] text-slate-600">Seni & olahraga</p>
-          </div>
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-sm">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          </div>
-        </div>
-
-        <div class="glass-card p-4 rounded-2xl flex items-start justify-between">
-          <div>
-            <p class="text-[10px] font-bold text-slate-600 uppercase tracking-wider">Jalur Dominan</p>
-            <h3 id="statTopJalur" class="text-base font-extrabold text-emerald-700 mt-1 leading-tight">-</h3>
-            <p class="text-[10px] text-slate-600 mt-0.5">Jalur terbanyak</p>
-          </div>
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-sm">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-          </div>
-        </div>
-
-        <div class="glass-card p-4 rounded-2xl flex items-start justify-between">
-          <div>
-            <p class="text-[10px] font-bold text-slate-600 uppercase tracking-wider">PTN Terfavorit</p>
-            <h3 id="statTopPTN" class="text-xs font-extrabold text-cyan-800 mt-1 leading-snug">-</h3>
-            <p class="text-[10px] text-slate-600 mt-0.5">Total gabungan</p>
-          </div>
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white flex items-center justify-center shadow-sm">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-          </div>
+        <div class="flex items-center gap-2">
+          <span id="barStatusRiwayat" class="hidden text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300 px-3 py-1 rounded-full">Mode Edit Data</span>
+          <button onclick="resetFormSiswa()" class="btn-lux-glass text-xs font-bold text-slate-700 px-3.5 py-1.5 rounded-xl">Ganti Siswa</button>
         </div>
       </div>
 
-      <!-- Baris 2: Charts Kompak (4 Grafik) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div class="glass-card p-4 rounded-2xl">
-          <h4 class="font-extrabold text-xs text-slate-900 mb-2">Proporsi Jalur Utama</h4>
-          <div class="relative h-44 flex items-center justify-center">
-            <canvas id="chartJalur"></canvas>
+      <!-- PAGE 1 -->
+      <section id="page1" class="clay-glass p-6 sm:p-8 rounded-3xl">
+        <span class="inline-block bg-indigo-600/10 text-indigo-800 text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">LANGKAH 1 DARI 5</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Verifikasi Data Siswa (NISN)</h2>
+        <p class="text-sm text-slate-600 mt-1 mb-5">Masukkan NISN kamu untuk menampilkan data kelas, mapel peminatan, status eligible, serta unduhan sertifikat nilai.</p>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input type="text" id="inputNISN" onkeyup="if(event.key==='Enter') verifikasiNISN()" placeholder="Masukkan NISN kamu..." class="aesthetic-input w-full px-4 py-3 text-sm font-medium">
+          <button onclick="verifikasiNISN()" id="btnCekNISN" class="btn-lux-primary text-white font-bold px-6 py-3 rounded-2xl text-sm whitespace-nowrap flex items-center justify-center gap-2">
+            <span>Cek Data NISN</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          </button>
+        </div>
+        <p id="nisnError" class="text-red-600 text-xs font-semibold mt-2 hidden"></p>
+
+        <div id="boxProfilSiswa" class="mt-6 p-5 sm:p-6 clay-soft rounded-2xl hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-200/60 pb-3.5 mb-4">
+            <span class="text-xs font-extrabold text-indigo-800 uppercase tracking-wider">Data Akademik Terverifikasi</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="badgePernahIsi" class="hidden text-xs font-bold bg-amber-500 text-white px-3 py-0.5 rounded-full">Sudah Pernah Mengisi</span>
+              <span id="dispStatus" class="text-xs font-bold bg-emerald-600 text-white px-3 py-0.5 rounded-full"></span>
+            </div>
+          </div>
+
+          <div id="boxInfoRiwayat" class="mb-4 p-3.5 bg-amber-100/80 border border-amber-300 rounded-xl text-xs text-amber-950 hidden">
+            <p class="font-extrabold mb-1">Riwayat Pengisian Sebelumnya Ditemukan:</p>
+            <p id="textRingkasanRiwayat" class="leading-relaxed"></p>
+            <p class="mt-1.5 font-semibold text-amber-800">Lanjutkan ke langkah berikutnya jika ingin memperbarui pilihan (data akan otomatis diperbarui tanpa duplikasi).</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div><span class="text-slate-500 text-xs block">Nama Lengkap</span><strong id="dispNama" class="text-slate-900 text-base"></strong></div>
+            <div><span class="text-slate-500 text-xs block">Kelas</span><strong id="dispKelas" class="text-slate-900 text-base"></strong></div>
+            <div class="sm:col-span-2"><span class="text-slate-500 text-xs block">Mata Pelajaran Peminatan</span><strong id="dispMapel" class="text-slate-800"></strong></div>
+            <div><span class="text-slate-500 text-xs block">Nilai Rerata 5 Semester</span><strong id="dispRapor" class="text-emerald-700"></strong></div>
+            <div>
+              <span class="text-slate-500 text-xs block">Keterangan Siswa Eligible Sekolah</span>
+              <strong id="dispJumlahEligible" class="text-indigo-700 font-extrabold"></strong>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-indigo-200/60 flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-col items-start gap-2.5">
+              <a id="btnDownloadSertifikat" href="#" target="_blank" class="btn-lux-glass text-indigo-800 font-bold px-4 py-2.5 rounded-2xl text-xs sm:text-sm inline-flex items-center gap-2">
+                <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>Download Sertifikat Nilai (PDF)</span>
+              </a>
+
+              <div id="boxSuratPernyataanSNBP" class="hidden flex flex-col items-start gap-1">
+                <a id="btnDownloadSuratPernyataan" href="https://drive.google.com/file/d/1R7XWnbS0_qdm0aMhs78ApdkUgw4pGsOa/view?usp=sharing" target="_blank" class="btn-lux-glass text-emerald-800 border-emerald-300/90 font-bold px-4 py-2.5 rounded-2xl text-xs sm:text-sm inline-flex items-center gap-2">
+                  <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  <span>Download Surat Pernyataan SNBP (PDF)</span>
+                </a>
+                <p class="text-[11px] font-medium text-slate-600 pl-1">Silahkan Unduh File dan isi, lalu kumpulkan pada saat sosialisasi SNBP</p>
+              </div>
+            </div>
+
+            <button onclick="goToPage(2)" class="btn-lux-primary text-white font-bold px-6 py-2.5 rounded-2xl text-sm inline-flex items-center gap-2">
+              <span>Lanjut Isi Kontak</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
           </div>
         </div>
+      </section>
 
-        <div class="glass-card p-4 rounded-2xl">
-          <h4 class="font-extrabold text-xs text-slate-900 mb-2">Top 5 PTN Diminati</h4>
-          <div class="relative h-44">
-            <canvas id="chartPTN"></canvas>
-          </div>
-        </div>
-
-        <div class="glass-card p-4 rounded-2xl">
-          <h4 class="font-extrabold text-xs text-slate-900 mb-2">Sebaran per Kelas</h4>
-          <div class="relative h-44">
-            <canvas id="chartKelas"></canvas>
-          </div>
-        </div>
-
-        <div class="glass-card p-4 rounded-2xl">
-          <h4 class="font-extrabold text-xs text-slate-900 mb-2">Kebutuhan Portofolio</h4>
-          <div class="relative h-44 flex items-center justify-center">
-            <canvas id="chartPorto"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- Baris 3: Top 10 PTN Favorit Pilihan ke-1 s/d ke-4 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div class="glass-card p-4 rounded-2xl">
-          <span class="inline-block bg-indigo-100/90 text-indigo-800 text-[10px] font-extrabold px-2.5 py-0.5 rounded-md mb-2.5">Top 10 PTN • Pilihan 1</span>
-          <div id="listPtnFav1" class="space-y-1.5 max-h-56 overflow-y-auto nice-scroll pr-1"></div>
-        </div>
-        <div class="glass-card p-4 rounded-2xl">
-          <span class="inline-block bg-violet-100/90 text-violet-800 text-[10px] font-extrabold px-2.5 py-0.5 rounded-md mb-2.5">Top 10 PTN • Pilihan 2</span>
-          <div id="listPtnFav2" class="space-y-1.5 max-h-56 overflow-y-auto nice-scroll pr-1"></div>
-        </div>
-        <div class="glass-card p-4 rounded-2xl">
-          <span class="inline-block bg-cyan-100/90 text-cyan-800 text-[10px] font-extrabold px-2.5 py-0.5 rounded-md mb-2.5">Top 10 PTN • Pilihan 3</span>
-          <div id="listPtnFav3" class="space-y-1.5 max-h-56 overflow-y-auto nice-scroll pr-1"></div>
-        </div>
-        <div class="glass-card p-4 rounded-2xl">
-          <span class="inline-block bg-teal-100/90 text-teal-800 text-[10px] font-extrabold px-2.5 py-0.5 rounded-md mb-2.5">Top 10 PTN • Pilihan 4</span>
-          <div id="listPtnFav4" class="space-y-1.5 max-h-56 overflow-y-auto nice-scroll pr-1"></div>
-        </div>
-      </div>
-
-      <!-- Baris 4: Top 10 Jurusan S1, D4, D3 Terfavorit -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-        <div class="glass-card p-4 rounded-2xl border-t-4 border-t-indigo-500">
-          <p class="text-[11px] font-extrabold text-indigo-800 uppercase tracking-wider mb-2.5">Top 10 Jurusan S1 Terfavorit</p>
-          <div id="listJurS1" class="space-y-1.5 max-h-60 overflow-y-auto nice-scroll pr-1"></div>
-        </div>
-        <div class="glass-card p-4 rounded-2xl border-t-4 border-t-teal-500">
-          <p class="text-[11px] font-extrabold text-teal-800 uppercase tracking-wider mb-2.5">Top 10 Jurusan D4 Terfavorit</p>
-          <div id="listJurD4" class="space-y-1.5 max-h-60 overflow-y-auto nice-scroll pr-1"></div>
-        </div>
-        <div class="glass-card p-4 rounded-2xl border-t-4 border-t-amber-500">
-          <p class="text-[11px] font-extrabold text-amber-800 uppercase tracking-wider mb-2.5">Top 10 Jurusan D3 Terfavorit</p>
-          <div id="listJurD3" class="space-y-1.5 max-h-60 overflow-y-auto nice-scroll pr-1"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 2: TABEL REKAP SISWA TERPISAH ==================== -->
-    <section id="sectionTable" class="hidden anim-enter">
-      <div class="glass-card p-5 sm:p-6 rounded-3xl">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <!-- PAGE 2 -->
+      <section id="page2" class="clay-glass p-6 sm:p-8 rounded-3xl hidden">
+        <span class="inline-block bg-indigo-600/10 text-indigo-800 text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">LANGKAH 2 DARI 5</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Kontak Aktif & Media Sosial</h2>
+        <p class="text-sm text-slate-600 mt-1 mb-6">Pastikan nomor WhatsApp dan email aktif.</p>
+        <div class="space-y-4">
           <div>
-            <h3 class="font-extrabold text-base sm:text-lg text-slate-900">Rekap Detail Pilihan Sarjana (S1), Diploma & Jalur Lainnya</h3>
-            <p class="text-xs text-slate-600">Hasil filter aktif: <strong id="statFiltered" class="text-indigo-700">0</strong> siswa ditampilkan.</p>
-          </div>
-          <button onclick="resetFilters()" class="glass-sub hover:bg-white/75 text-xs font-bold text-slate-800 px-3.5 py-2 rounded-xl transition">Reset Filter</button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-4">
-          <div class="lg:col-span-2">
-            <input type="text" id="bkSearch" onkeyup="applyFilters(true)" placeholder="Cari nama siswa, NISN, PTN, atau prodi..." class="aesthetic-input w-full px-3.5 py-2.5 text-xs">
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WhatsApp Aktif *</label>
+            <input type="tel" id="inputHP" placeholder="0812xxxxxxxx" class="aesthetic-input w-full px-4 py-3 text-sm">
           </div>
           <div>
-            <select id="bkFilterKelas" onchange="applyFilters(true)" class="aesthetic-select w-full px-3 py-2.5 text-xs font-semibold">
-              <option value="ALL">Semua Kelas</option>
-            </select>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Alamat Email Aktif *</label>
+            <input type="email" id="inputEmail" placeholder="nama@gmail.com" class="aesthetic-input w-full px-4 py-3 text-sm">
           </div>
           <div>
-            <select id="bkFilterJalur" onchange="applyFilters(true)" class="aesthetic-select w-full px-3 py-2.5 text-xs font-semibold">
-              <option value="ALL">Semua Jalur Utama</option>
-              <option value="SNBP">SNBP</option>
-              <option value="SNBT (UTBK)">SNBT (UTBK)</option>
-              <option value="Mandiri PTN">Mandiri PTN</option>
-              <option value="Sekolah Kedinasan & TNI/Polri">Kedinasan & TNI/Polri</option>
-              <option value="Poltekkes Kemenkes">Poltekkes Kemenkes</option>
-              <option value="PTS (Swasta)">PTS (Swasta)</option>
-            </select>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Akun Instagram / TikTok *</label>
+            <input type="text" id="inputMedsos" placeholder="@username_ig" class="aesthetic-input w-full px-4 py-3 text-sm">
           </div>
+        </div>
+        <div class="mt-8 flex justify-between items-center pt-4 border-t border-white/60">
+          <button onclick="goToPage(1)" class="btn-lux-glass px-5 py-2.5 rounded-2xl text-slate-700 font-bold text-sm inline-flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+            <span>Kembali</span>
+          </button>
+          <button onclick="validasiPage2()" class="btn-lux-primary text-white font-bold px-6 py-2.5 rounded-2xl text-sm inline-flex items-center gap-2">
+            <span>Lanjut Pilih Jalur</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- PAGE 3 -->
+      <section id="page3" class="clay-glass p-6 sm:p-8 rounded-3xl hidden">
+        <span class="inline-block bg-indigo-600/10 text-indigo-800 text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">LANGKAH 3 DARI 5</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Pilih Jalur Masuk Pendidikan Tinggi</h2>
+        <p class="text-sm text-slate-600 mt-1 mb-6">Pilih jalur prioritas utama yang ingin diikuti, serta jalur cadangan (opsional) untuk pemetaan BK.</p>
+        <label class="block text-xs font-bold text-slate-800 mb-3">1. Jalur Prioritas Utama *</label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+          <div onclick="pilihJalurCard('SNBP', this)" class="jalur-card rounded-2xl p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <div class="icon-box w-11 h-11 rounded-2xl bg-indigo-100/90 text-indigo-700 flex items-center justify-center font-bold text-lg transition-transform shadow-xs">🏅</div>
+              <div><h4 class="font-bold text-sm text-slate-900">SNBP</h4><p class="text-xs text-slate-500">Seleksi Nasional Berdasarkan Prestasi</p></div>
+            </div>
+            <span class="check-badge hidden w-6 h-6 rounded-full bg-indigo-600 text-white items-center justify-center text-xs font-bold">✓</span>
+          </div>
+          <div onclick="pilihJalurCard('SNBT (UTBK)', this)" class="jalur-card rounded-2xl p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <div class="icon-box w-11 h-11 rounded-2xl bg-indigo-100/90 text-indigo-700 flex items-center justify-center font-bold text-lg transition-transform shadow-xs">💻</div>
+              <div><h4 class="font-bold text-sm text-slate-900">SNBT (UTBK)</h4><p class="text-xs text-slate-500">Seleksi Nasional Berdasarkan Tes</p></div>
+            </div>
+            <span class="check-badge hidden w-6 h-6 rounded-full bg-indigo-600 text-white items-center justify-center text-xs font-bold">✓</span>
+          </div>
+          <div onclick="pilihJalurCard('Mandiri PTN', this)" class="jalur-card rounded-2xl p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <div class="icon-box w-11 h-11 rounded-2xl bg-indigo-100/90 text-indigo-700 flex items-center justify-center font-bold text-lg transition-transform shadow-xs">🏛️</div>
+              <div><h4 class="font-bold text-sm text-slate-900">Mandiri PTN</h4><p class="text-xs text-slate-500">Maks. 2 Pilihan (SMUP, SM ITB, SIMAK UI)</p></div>
+            </div>
+            <span class="check-badge hidden w-6 h-6 rounded-full bg-indigo-600 text-white items-center justify-center text-xs font-bold">✓</span>
+          </div>
+          <div onclick="pilihJalurCard('Sekolah Kedinasan & TNI/Polri', this)" class="jalur-card rounded-2xl p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <div class="icon-box w-11 h-11 rounded-2xl bg-indigo-100/90 text-indigo-700 flex items-center justify-center font-bold text-lg transition-transform shadow-xs">🛡️</div>
+              <div><h4 class="font-bold text-sm text-slate-900">Sekolah Kedinasan & TNI/Polri</h4><p class="text-xs text-slate-500">STAN, IPDN, STIS, AKMIL, AAU, AAL, AKPOL</p></div>
+            </div>
+            <span class="check-badge hidden w-6 h-6 rounded-full bg-indigo-600 text-white items-center justify-center text-xs font-bold">✓</span>
+          </div>
+          <div onclick="pilihJalurCard('Poltekkes Kemenkes', this)" class="jalur-card rounded-2xl p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <div class="icon-box w-11 h-11 rounded-2xl bg-indigo-100/90 text-indigo-700 flex items-center justify-center font-bold text-lg transition-transform shadow-xs">🩺</div>
+              <div><h4 class="font-bold text-sm text-slate-900">Poltekkes Kemenkes</h4><p class="text-xs text-slate-500">38 Poltekkes Kemenkes Seluruh Indonesia</p></div>
+            </div>
+            <span class="check-badge hidden w-6 h-6 rounded-full bg-indigo-600 text-white items-center justify-center text-xs font-bold">✓</span>
+          </div>
+          <div onclick="pilihJalurCard('PTS (Swasta)', this)" class="jalur-card rounded-2xl p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <div class="icon-box w-11 h-11 rounded-2xl bg-indigo-100/90 text-indigo-700 flex items-center justify-center font-bold text-lg transition-transform shadow-xs">🎓</div>
+              <div><h4 class="font-bold text-sm text-slate-900">PTS (Swasta)</h4><p class="text-xs text-slate-500">Telkom Univ, UNPAR, Maranatha, BINUS</p></div>
+            </div>
+            <span class="check-badge hidden w-6 h-6 rounded-full bg-indigo-600 text-white items-center justify-center text-xs font-bold">✓</span>
+          </div>
+        </div>
+        <div class="p-4 clay-soft rounded-2xl">
+          <label class="block text-xs font-bold text-slate-800 mb-2">2. Rencana Jalur Cadangan (Opsional)</label>
+          <select id="selectJalurCadangan" class="aesthetic-select w-full sm:w-2/3 px-4 py-2.5 text-sm font-medium">
+            <option value="">-- Tidak Ada / Belum Menentukan --</option>
+            <option value="SNBT (UTBK)">SNBT (UTBK)</option>
+            <option value="Mandiri PTN">Mandiri PTN</option>
+            <option value="Sekolah Kedinasan & TNI/Polri">Sekolah Kedinasan & TNI/Polri</option>
+            <option value="Poltekkes Kemenkes">Poltekkes Kemenkes</option>
+            <option value="PTS (Swasta)">PTS (Swasta)</option>
+            <option value="Bekerja / Wirausaha">Bekerja / Wirausaha</option>
+          </select>
+          <p class="text-[11px] text-slate-600 mt-1.5">* Jika memilih jalur cadangan studi lanjut, wajib memilih kampus & prodi cadangannya di langkah berikutnya.</p>
+        </div>
+        <div class="mt-8 flex justify-between items-center pt-4 border-t border-white/60">
+          <button onclick="goToPage(2)" class="btn-lux-glass px-5 py-2.5 rounded-2xl text-slate-700 font-bold text-sm inline-flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+            <span>Kembali</span>
+          </button>
+          <button onclick="validasiPage3()" class="btn-lux-primary text-white font-bold px-6 py-2.5 rounded-2xl text-sm inline-flex items-center gap-2">
+            <span>Lanjut Pilih Kampus & Prodi</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- PAGE 4 -->
+      <section id="page4" class="clay-glass p-5 sm:p-8 rounded-3xl hidden">
+        <div class="flex flex-wrap justify-between items-start gap-2 mb-4">
           <div>
-            <select id="bkFilterPorto" onchange="applyFilters(true)" class="aesthetic-select w-full px-3 py-2.5 text-xs font-semibold">
-              <option value="ALL">Semua Portofolio</option>
-              <option value="WAJIB">Wajib Portofolio</option>
-              <option value="TIDAK">Tidak Wajib</option>
-            </select>
+            <span class="inline-block bg-indigo-600/10 text-indigo-800 text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">LANGKAH 4 DARI 5</span>
+            <h2 id="judulPage4" class="text-xl sm:text-2xl font-extrabold text-slate-900">Pilih PTN & Program Studi</h2>
+            <p id="subjudulPage4" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <span id="badgeJalurAktif" class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-bold px-4 py-1.5 rounded-2xl shadow-sm">Jalur: SNBP</span>
+        </div>
+
+        <div id="kontenPTN" class="hidden">
+          <div id="bannerLoadingDB" class="mb-3 p-3 bg-indigo-100/80 text-indigo-900 text-xs font-semibold rounded-xl hidden">
+            Memuat data Program Studi dari seluruh PTN se-Indonesia...
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4 clay-soft p-3.5 rounded-2xl">
+            <div><label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">1. Provinsi Kampus</label><select id="filterProvinsi" onchange="onProvinsiChange('utama')" class="aesthetic-select w-full px-3 py-2 text-xs font-semibold"></select></div>
+            <div><label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">2. Pilih PTN / Politeknik</label><select id="filterPTN" onchange="renderTabelProdi()" class="aesthetic-select w-full px-3 py-2 text-xs font-medium"></select></div>
+            <div><label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">3. Jenjang Studi</label><select id="filterJenjang" onchange="renderTabelProdi()" class="aesthetic-select w-full px-3 py-2 text-xs font-medium"><option value="ALL">Semua (S1 & Diploma)</option><option value="S1">Sarjana (S1)</option><option value="DIPLOMA">Diploma (D3 / D4)</option></select></div>
+            <div><label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">4. Cari Prodi / Kampus</label><input type="text" id="searchProdi" onkeyup="renderTabelProdi()" placeholder="Ketik prodi / PTN..." class="aesthetic-input w-full px-3 py-2 text-xs"></div>
+          </div>
+          <div class="md:border md:border-white/90 md:bg-white/60 rounded-2xl overflow-hidden mb-3 shadow-xs">
+            <div class="max-h-80 overflow-y-auto p-1 md:p-0">
+              <table class="responsive-table w-full text-left text-xs">
+                <thead class="bg-white/90 text-slate-700 font-extrabold uppercase sticky top-0 z-10 border-b border-indigo-100">
+                  <tr><th class="p-3">PTN & Provinsi</th><th class="p-3">Program Studi</th><th class="p-3">Jenjang</th><th class="p-3 text-center">Portofolio</th><th class="p-3 text-center">Aksi</th></tr>
+                </thead>
+                <tbody id="tbodyProdi" class="md:divide-y md:divide-indigo-100/70"></tbody>
+              </table>
+            </div>
+          </div>
+          <div id="alertAturan" class="mb-4 p-3.5 bg-red-100/90 border border-red-300 text-red-800 text-xs font-semibold rounded-xl hidden"></div>
+          <div class="flex justify-between items-center mb-2">
+            <h3 class="font-extrabold text-sm text-slate-900">Daftar Pilihan Utama (<span id="totalPilihanCount">0</span> / <span id="maxPilihanLabel">4</span>)</h3>
+            <button onclick="resetPilihanPTN()" class="text-xs font-bold text-red-600 hover:underline">Reset Pilihan</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div class="clay-soft rounded-2xl p-4">
+              <div class="flex justify-between items-center mb-2.5"><span class="font-bold text-xs text-indigo-950 uppercase">Pilihan Sarjana (S1)</span><span id="badgeS1" class="bg-indigo-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">0 / 2</span></div>
+              <div id="listS1" class="space-y-2 text-xs text-slate-500">Belum ada pilihan S1.</div>
+            </div>
+            <div class="clay-soft rounded-2xl p-4">
+              <div class="flex justify-between items-center mb-2.5"><span class="font-bold text-xs text-teal-950 uppercase">Pilihan Diploma (D3 / D4)</span><span id="badgeDiploma" class="bg-teal-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">0 / 2</span></div>
+              <div id="listDiploma" class="space-y-2 text-xs text-slate-500">Belum ada pilihan Diploma.</div>
+            </div>
+          </div>
+          <div id="boxPortofolio" class="p-4 bg-amber-100/90 border-2 border-amber-400 rounded-2xl hidden">
+            <h4 class="font-bold text-amber-950 text-sm">Perhatian: Jurusan Pilihanmu Mewajibkan Portofolio (<span id="namaJenisPorto"></span>)</h4>
+            <p class="text-xs text-amber-900 mt-1">Unduh panduan penyusunan portofolio resmi dan bergabung ke grup koordinasi WhatsApp sesuai bidang portofolio:</p>
+            <div class="flex flex-wrap items-center gap-2.5 mt-3">
+              <a id="linkGdrivePorto" href="#" target="_blank" class="btn-lux-primary inline-flex items-center gap-2 text-white text-xs font-bold px-4 py-2 rounded-xl"><span>Download Panduan Portofolio</span></a>
+              <a id="linkWaPortoOlahraga" href="https://chat.whatsapp.com//Lf7lxlVVAeX48jtkldnNjp?s=sw&p=a&iam=2" target="_blank" class="btn-lux-emerald inline-flex items-center gap-2 text-white text-xs font-bold px-4 py-2 rounded-xl hidden"><span>Gabung Grup WA Portofolio Olahraga</span></a>
+              <a id="linkWaPortoSeni" href="https://chat.whatsapp.com/LOsmYI858oT4XQs3OSiU0W" target="_blank" class="btn-lux-emerald inline-flex items-center gap-2 text-white text-xs font-bold px-4 py-2 rounded-xl hidden"><span>Gabung Grup WA Portofolio Seni & Lainnya</span></a>
+            </div>
           </div>
         </div>
 
-        <div class="md:border md:border-white/75 md:bg-white/35 md:backdrop-blur-md rounded-2xl overflow-x-auto">
-          <table class="responsive-table w-full text-left text-xs">
-            <thead class="bg-white/55 text-slate-800 font-extrabold uppercase border-b border-white/75">
-              <tr>
-                <th class="p-3.5 w-44">Identitas Siswa</th>
-                <th class="p-3.5 w-36">Jalur Masuk</th>
-                <th class="p-3.5 min-w-[210px]">Pilihan Sarjana (S1)</th>
-                <th class="p-3.5 min-w-[200px]">Pilihan Diploma (D3/D4) / Lainnya</th>
-                <th class="p-3.5 min-w-[230px]">Rencana Cadangan</th>
-                <th class="p-3.5 text-center w-24">Portofolio</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyBK" class="md:divide-y md:divide-white/60"></tbody>
-          </table>
+        <div id="kontenKedinasan" class="hidden">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 clay-soft p-3.5 rounded-2xl">
+            <div><label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">1. Filter Instansi / Akademi</label><select id="filterInstansiKedinasan" onchange="renderTabelKedinasan('utama')" class="aesthetic-select w-full px-3 py-2 text-xs"></select></div>
+            <div><label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">2. Cari Jurusan / Korps</label><input type="text" id="searchKedinasan" onkeyup="renderTabelKedinasan('utama')" placeholder="Misal: AKMIL, AKPOL, STAN, IPDN..." class="aesthetic-input w-full px-3 py-2 text-xs"></div>
+          </div>
+          <div class="md:border md:border-white/90 md:bg-white/60 rounded-2xl overflow-hidden mb-4"><div class="max-h-72 overflow-y-auto p-1 md:p-0"><table class="responsive-table w-full text-left text-xs"><thead class="bg-white/90 text-slate-700 font-bold uppercase sticky top-0 border-b border-indigo-100"><tr><th class="p-3">Instansi / Akademi</th><th class="p-3">Program Studi / Korps</th><th class="p-3">Matra / Kementerian</th><th class="p-3 text-center">Aksi</th></tr></thead><tbody id="tbodyKedinasan" class="md:divide-y md:divide-indigo-100/70"></tbody></table></div></div>
+          <div class="clay-soft rounded-2xl p-4"><div class="flex justify-between items-center mb-2"><span class="font-bold text-xs text-indigo-950 uppercase">Pilihan Kedinasan / TNI / Polri Anda</span><span id="badgeKedinasan" class="bg-indigo-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">0 / 2</span></div><div id="listKedinasanTerpilih" class="space-y-2 text-xs text-slate-500">Belum ada instansi yang dipilih.</div></div>
         </div>
 
-        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div class="flex items-center gap-2">
-            <span class="text-slate-700 font-semibold">Tampilkan:</span>
-            <select id="pageSizeSelect" onchange="applyFilters(true)" class="aesthetic-select px-2.5 py-1.5 text-xs font-bold">
-              <option value="10">10 baris</option>
-              <option value="25">25 baris</option>
-              <option value="50">50 baris</option>
-            </select>
-            <span id="paginationInfo" class="text-slate-700 font-medium ml-2">Menampilkan 0 - 0 dari 0 data</span>
+        <div id="kontenPoltekkes" class="hidden">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 clay-soft p-3.5 rounded-2xl">
+            <div><label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">1. Wilayah / Pulau</label><select id="filterWilayahPoltekkes" onchange="rebuildDropdownPoltekkes('utama')" class="aesthetic-select w-full px-3 py-2 text-xs font-semibold"><option value="ALL">Seluruh Indonesia (38 Poltekkes)</option><option value="JABAR">Jawa Barat (Bandung & Tasikmalaya)</option><option value="JAWA">Pulau Jawa & Bali</option><option value="LUAR_JAWA">Sumatera, Kalimantan, Sulawesi & Timur</option></select></div>
+            <div><label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">2. Pilih Poltekkes Kemenkes</label><select id="filterKampusPoltekkes" onchange="renderTabelPoltekkes('utama')" class="aesthetic-select w-full px-3 py-2 text-xs"></select></div>
+            <div><label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">3. Cari Jurusan Kesehatan</label><input type="text" id="searchPoltekkes" onkeyup="renderTabelPoltekkes('utama')" placeholder="Keperawatan, Kebidanan, Gizi..." class="aesthetic-input w-full px-3 py-2 text-xs"></div>
           </div>
+          <div class="md:border md:border-white/90 md:bg-white/60 rounded-2xl overflow-hidden mb-4"><div class="max-h-72 overflow-y-auto p-1 md:p-0"><table class="responsive-table w-full text-left text-xs"><thead class="bg-white/90 text-slate-700 font-bold uppercase sticky top-0 border-b border-indigo-100"><tr><th class="p-3">Poltekkes Kemenkes</th><th class="p-3">Program Studi Kesehatan</th><th class="p-3">Jenjang</th><th class="p-3 text-center">Aksi</th></tr></thead><tbody id="tbodyPoltekkes" class="md:divide-y md:divide-indigo-100/70"></tbody></table></div></div>
+          <div class="clay-soft rounded-2xl p-4"><div class="flex justify-between items-center mb-2"><span class="font-bold text-xs text-emerald-950 uppercase">Pilihan Poltekkes Kemenkes Anda</span><span id="badgePoltekkes" class="bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">0 / 2</span></div><div id="listPoltekkesTerpilih" class="space-y-2 text-xs text-slate-500">Belum ada prodi Poltekkes yang dipilih.</div></div>
+        </div>
 
-          <div class="flex items-center gap-1.5">
-            <button onclick="changePage(-1)" id="btnPrevPage" class="glass-sub hover:bg-white/80 px-3.5 py-1.5 rounded-xl font-bold text-slate-800 disabled:opacity-40">Sebelumnya</button>
-            <span id="pageIndicator" class="px-3.5 py-1.5 rounded-xl bg-indigo-600/90 text-white font-extrabold shadow-sm">Hal 1 / 1</span>
-            <button onclick="changePage(1)" id="btnNextPage" class="glass-sub hover:bg-white/80 px-3.5 py-1.5 rounded-xl font-bold text-slate-800 disabled:opacity-40">Berikutnya</button>
+        <div id="kontenManual" class="hidden space-y-3">
+          <div class="p-3.5 bg-indigo-100/75 text-indigo-900 text-xs rounded-xl mb-3">Tuliskan nama Perguruan Tinggi Swasta (PTS) dan program studi yang diminati (maksimal 2 pilihan).</div>
+          <div><label class="block text-xs font-bold text-slate-700 mb-1">Pilihan PTS 1 (Wajib) *</label><input type="text" id="manual1" placeholder="Contoh: Telkom University - S1 Teknik Informatika" class="aesthetic-input w-full px-4 py-2.5 text-sm"></div>
+          <div><label class="block text-xs font-bold text-slate-700 mb-1">Pilihan PTS 2 (Opsional)</label><input type="text" id="manual2" placeholder="Contoh: Universitas Katolik Parahyangan (UNPAR) - S1 Manajemen" class="aesthetic-input w-full px-4 py-2.5 text-sm"></div>
+        </div>
+
+        <div id="boxDetailCadangan" class="mt-8 p-5 sm:p-6 bg-amber-50/75 backdrop-blur-md border-2 border-amber-300/90 rounded-2xl hidden">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="bg-amber-600 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Wajib Diisi</span>
+              <h4 class="font-extrabold text-base text-amber-950">Pilihan Rencana Cadangan: <span id="labelJalurCadangan" class="underline"></span></h4>
+            </div>
+            <span id="badgeKuotaCadangan" class="text-xs font-bold bg-amber-200 text-amber-950 px-3 py-1 rounded-full">0 / 4 Pilihan</span>
           </div>
+          <p class="text-xs text-amber-900 mb-4">Pilih kampus/instansi dan jurusan untuk jalur cadangan di bawah ini:</p>
+
+          <div id="cadanganPTN" class="hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3 bg-white/80 p-3 rounded-xl border border-amber-200">
+              <select id="filterProvCadangan" onchange="onProvinsiChange('cadangan')" class="aesthetic-select px-2.5 py-2 text-xs"></select>
+              <select id="filterPTNCadangan" onchange="renderTabelProdiCadangan()" class="aesthetic-select px-2.5 py-2 text-xs"></select>
+              <input type="text" id="searchProdiCadangan" onkeyup="renderTabelProdiCadangan()" placeholder="Cari prodi cadangan..." class="aesthetic-input px-2.5 py-2 text-xs">
+            </div>
+            <div class="md:border md:border-amber-200 md:bg-white/80 rounded-xl overflow-hidden mb-3"><div class="max-h-60 overflow-y-auto p-1 md:p-0"><table class="responsive-table w-full text-left text-xs"><thead class="bg-amber-100/80 text-amber-950 font-bold uppercase sticky top-0"><tr><th class="p-2.5">PTN & Provinsi</th><th class="p-2.5">Program Studi</th><th class="p-2.5">Jenjang</th><th class="p-2.5 text-center">Aksi</th></tr></thead><tbody id="tbodyProdiCadangan" class="md:divide-y md:divide-slate-200/70"></tbody></table></div></div>
+          </div>
+          <div id="cadanganKedinasan" class="hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3 bg-white/80 p-3 rounded-xl border border-amber-200">
+              <select id="filterInstCadangan" onchange="renderTabelKedinasan('cadangan')" class="aesthetic-select px-2.5 py-2 text-xs"></select>
+              <input type="text" id="searchKedCadangan" onkeyup="renderTabelKedinasan('cadangan')" placeholder="Cari AKMIL, AKPOL, STAN..." class="aesthetic-input px-2.5 py-2 text-xs">
+            </div>
+            <div class="md:border md:border-amber-200 md:bg-white/80 rounded-xl overflow-hidden mb-3"><div class="max-h-60 overflow-y-auto p-1 md:p-0"><table class="responsive-table w-full text-left text-xs"><thead class="bg-amber-100/80 text-amber-950 font-bold uppercase sticky top-0"><tr><th class="p-2.5">Instansi / Akademi</th><th class="p-2.5">Program Studi / Korps</th><th class="p-2.5 text-center">Aksi</th></tr></thead><tbody id="tbodyKedCadangan" class="md:divide-y md:divide-slate-200/70"></tbody></table></div></div>
+          </div>
+          <div id="cadanganPoltekkes" class="hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3 bg-white/80 p-3 rounded-xl border border-amber-200">
+              <select id="filterWilPolCadangan" onchange="rebuildDropdownPoltekkes('cadangan')" class="aesthetic-select px-2.5 py-2 text-xs"><option value="ALL">Seluruh Indonesia</option><option value="JABAR">Jawa Barat</option><option value="JAWA">Pulau Jawa & Bali</option><option value="LUAR_JAWA">Luar Jawa</option></select>
+              <select id="filterKamPolCadangan" onchange="renderTabelPoltekkes('cadangan')" class="aesthetic-select px-2.5 py-2 text-xs"></select>
+              <input type="text" id="searchPolCadangan" onkeyup="renderTabelPoltekkes('cadangan')" placeholder="Cari prodi Poltekkes..." class="aesthetic-input px-2.5 py-2 text-xs">
+            </div>
+            <div class="md:border md:border-amber-200 md:bg-white/80 rounded-xl overflow-hidden mb-3"><div class="max-h-60 overflow-y-auto p-1 md:p-0"><table class="responsive-table w-full text-left text-xs"><thead class="bg-amber-100/80 text-amber-950 font-bold uppercase sticky top-0"><tr><th class="p-2.5">Poltekkes Kemenkes</th><th class="p-2.5">Program Studi</th><th class="p-2.5 text-center">Aksi</th></tr></thead><tbody id="tbodyPolCadangan" class="md:divide-y md:divide-slate-200/70"></tbody></table></div></div>
+          </div>
+          <div id="cadanganManual" class="hidden space-y-2.5">
+            <input type="text" id="manualCadangan1" placeholder="Pilihan PTS Cadangan 1 (Wajib): Misal Telkom Univ - S1 Informatika" class="aesthetic-input w-full px-3.5 py-2 text-xs">
+            <input type="text" id="manualCadangan2" placeholder="Pilihan PTS Cadangan 2 (Opsional)" class="aesthetic-input w-full px-3.5 py-2 text-xs">
+          </div>
+          <div id="wrapperListCadangan" class="mt-3">
+            <span class="text-[11px] font-bold text-amber-950 uppercase block mb-1.5">Daftar Pilihan Cadangan Terpilih:</span>
+            <div id="listCadanganTerpilih" class="space-y-1.5 text-xs text-amber-900">Belum ada pilihan cadangan yang ditambahkan.</div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex justify-between items-center pt-4 border-t border-white/60">
+          <button onclick="goToPage(3)" class="btn-lux-glass px-5 py-2.5 rounded-2xl text-slate-700 font-bold text-sm inline-flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+            <span>Kembali</span>
+          </button>
+          <button onclick="kirimData()" id="btnSubmit" class="btn-lux-emerald text-white font-bold px-6 py-3 rounded-2xl text-sm inline-flex items-center gap-2">
+            <span>Simpan & Kirim Data</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- PAGE 5 -->
+      <section id="page5" class="clay-glass p-6 sm:p-8 rounded-3xl border-2 border-emerald-300/80 hidden">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <span id="badgeModeSimpan" class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3.5 py-1 rounded-full mb-1">LANGKAH 5 DARI 5 • TERSIMPAN</span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Data Peminatan Berhasil Disimpan</h2>
+          <p class="text-sm text-slate-600 mt-1">Data kamu sudah tercatat di database Guru BK SMAN 4 Cimahi tanpa duplikasi.</p>
+        </div>
+        <div id="ringkasanBukti" class="clay-soft rounded-2xl p-5 text-sm space-y-2 mb-6"></div>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="window.print()" class="btn-lux-glass px-5 py-2.5 rounded-2xl text-slate-700 font-bold text-sm inline-flex items-center gap-2"><span>Cetak / Simpan PDF</span></button>
+          <button onclick="resetFormSiswa()" class="btn-lux-primary text-white font-bold px-6 py-2.5 rounded-2xl text-sm inline-flex items-center gap-2"><span>Kembali Ke Beranda</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="clay-glass mt-10 mx-4 mb-4 rounded-2xl px-6 py-4">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <div class="flex items-center gap-3">
+          <img id="imgLogoFooter" src="https://lh3.googleusercontent.com/d/1M9qCa9EqAn0ANWBTEVAufDcJ4JOhLgA7" alt="Logo Sekolah" class="w-9 h-9 rounded-full object-cover shrink-0 shadow-xs" onerror="this.classList.add('hidden'); document.getElementById('fallbackLogoFooter').classList.remove('hidden');">
+          <span id="fallbackLogoFooter" class="hidden w-9 h-9 rounded-full bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">S4</span>
+          <div>
+            <p class="text-xs font-extrabold text-slate-900">Bimbingan Konseling SMAN 4 Cimahi</p>
+            <p class="text-[11px] text-slate-500">SIMAPEL • Sistem Pemetaan Peminatan Peserta Didik</p>
+          </div>
+        </div>
+        <div class="text-[11px] text-slate-600 sm:text-right">
+          <p class="font-bold text-slate-800">© 2026 SMAN 4 Cimahi. All Rights Reserved.</p>
+          <p class="text-slate-500">Developed by PROTECT ICT 4 CMH</p>
         </div>
       </div>
-    </section>
+    </footer>
+  </div>
 
-  </main>
-
-  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-5">
-    <div class="glass-card rounded-2xl px-5 py-3 flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
-      <p class="text-xs font-extrabold text-slate-800">Bimbingan Konseling SMAN 4 Cimahi • SIMAPEL Analytics</p>
-      <p class="text-[11px] font-medium text-slate-600">© 2026 SMAN 4 Cimahi • Developed by PROTECT ICT 4 CMH</p>
+  <div id="customAlertOverlay" onclick="if(event.target===this) closeCustomAlert()" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-indigo-950/35 backdrop-blur-sm transition-opacity duration-200">
+    <div id="customAlertBox" class="clay-glass max-w-sm w-full rounded-3xl p-6 text-center transform scale-95 opacity-0 transition-all duration-300">
+      <div id="customAlertIconWrap" class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4 shadow-sm">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+      </div>
+      <span class="inline-block bg-indigo-100 text-indigo-800 text-[10px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full mb-1.5">Informasi SIMAPEL</span>
+      <h3 id="customAlertTitle" class="text-base font-extrabold text-slate-900">Perhatian</h3>
+      <p id="customAlertMsg" class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+      <button id="customAlertBtn" onclick="closeCustomAlert()" class="btn-lux-primary w-full mt-5 text-white font-bold py-2.5 px-5 rounded-2xl text-sm">Mengerti</button>
     </div>
-  </footer>
+  </div>
 
   <script>
-    // URL API Google Apps Script (berakhiran /exec?action=dashboard)
-    const API_URL = "https://script.google.com/macros/s/AKfycbx_IHppk7YCo7dN4gpbFEV0BVruCJafW_yB7TzPBeDXyqqZfUuddAnBzvvrfP9qoZoGFg/exec?action=dashboard";
+    const API_BASE = "https://script.google.com/macros/s/AKfycbx_IHppk7YCo7dN4gpbFEV0BVruCJafW_yB7TzPBeDXyqqZfUuddAnBzvvrfP9qoZoGFg/exec";
 
-    let allRecords = [];
-    let filteredRecords = [];
-    let currentPage = 1;
-    let isRealtimeOn = true;
-    let pollTimer = null;
-    let lastDataHash = "";
+    function showCustomAlert(message, title = "Perhatian") {
+      const overlay = document.getElementById('customAlertOverlay');
+      const box = document.getElementById('customAlertBox');
+      if (!overlay || !box) return;
+      document.getElementById('customAlertTitle').innerText = title;
+      document.getElementById('customAlertMsg').innerText = message;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      requestAnimationFrame(() => {
+        box.classList.remove('scale-95', 'opacity-0');
+        box.classList.add('scale-100', 'opacity-100');
+      });
+      document.getElementById('customAlertBtn').focus();
+    }
 
-    let chartJalurObj = null;
-    let chartPtnObj = null;
-    let chartKelasObj = null;
-    let chartPortoObj = null;
+    function closeCustomAlert() {
+      const overlay = document.getElementById('customAlertOverlay');
+      const box = document.getElementById('customAlertBox');
+      if (!overlay || !box) return;
+      box.classList.remove('scale-100', 'opacity-100');
+      box.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => { overlay.classList.add('hidden'); overlay.classList.remove('flex'); }, 200);
+    }
+
+    window.alert = function(msg) { showCustomAlert(msg); };
+    document.addEventListener('keydown', function(e) {
+      const overlay = document.getElementById('customAlertOverlay');
+      if (e.key === 'Escape' && overlay && !overlay.classList.contains('hidden')) closeCustomAlert();
+    });
+
+    function setTextSafe(id, text) { const el = document.getElementById(id); if (el) el.innerText = text; }
+
+    let MASTER_PRODI = [];
+    const MASTER_KEDINASAN = [
+      { id: 101, instansi: "Akademi Militer (AKMIL) - TNI AD", prodi: "Taruna AKMIL (D4 Teknik / Manajemen Pertahanan)", kementerian: "TNI Angkatan Darat" },
+      { id: 102, instansi: "Akademi Angkatan Udara (AAU) - TNI AU", prodi: "Taruna AAU (D4 Teknik Aeronautika / Elektronika)", kementerian: "TNI Angkatan Udara" },
+      { id: 103, instansi: "Akademi Angkatan Laut (AAL) - TNI AL", prodi: "Taruna AAL (D4 Manajemen Pertahanan Matra Laut)", kementerian: "TNI Angkatan Laut" },
+      { id: 104, instansi: "Akademi Kepolisian (AKPOL)", prodi: "Taruna AKPOL (D4 Ilmu Kepolisian)", kementerian: "Kepolisian RI (POLRI)" },
+      { id: 105, instansi: "Universitas Pertahanan (UNHAN RI)", prodi: "Kadet Mahasiswa S1 (Kedokteran, Teknik, MIPA)", kementerian: "Kementerian Pertahanan" },
+      { id: 106, instansi: "PKN STAN (Politeknik Keuangan Negara)", prodi: "D4 Akuntansi Sektor Publik / Manajemen Keuangan", kementerian: "Kementerian Keuangan" },
+      { id: 107, instansi: "IPDN (Institut Pemerintahan Dalam Negeri)", prodi: "D4 Administrasi Pemerintahan / Tata Pamong", kementerian: "Kementerian Dalam Negeri" },
+      { id: 108, instansi: "Politeknik Statistika STIS", prodi: "D4 Statistika / Komputasi Statistik", kementerian: "BPS" },
+      { id: 109, instansi: "STIN (Sekolah Tinggi Intelijen Negara)", prodi: "S1 Agen Intelijen / Cyber Intelligence", kementerian: "BIN" },
+      { id: 110, instansi: "Politeknik Siber dan Sandi Negara (Poltek SSN)", prodi: "D4 Rekayasa Keamanan Siber / Kriptografi", kementerian: "BSSN" },
+      { id: 111, instansi: "STMKG", prodi: "D4 Meteorologi / Klimatologi / Geofisika", kementerian: "BMKG" },
+      { id: 112, instansi: "POLTEKIM & POLTEKIP", prodi: "D4 Hukum Keimigrasian / Manajemen Pemasyarakatan", kementerian: "Kemenkumham" },
+      { id: 113, instansi: "PTDI - STTD Bekasi", prodi: "D4 Transportasi Darat / D3 Manajemen Transportasi", kementerian: "Kemenhub" },
+      { id: 114, instansi: "PPI Curug / STIP Jakarta / PIP", prodi: "D4 Penerbang / Nautika / Teknika", kementerian: "Kemenhub" }
+    ];
+
+    const KAMPUS_POLTEKKES_LIST = [
+      { nama: "Poltekkes Kemenkes Bandung", wilayah: "JABAR" },
+      { nama: "Poltekkes Kemenkes Tasikmalaya", wilayah: "JABAR" },
+      { nama: "Poltekkes Kemenkes Jakarta I", wilayah: "JAWA" },
+      { nama: "Poltekkes Kemenkes Jakarta II", wilayah: "JAWA" },
+      { nama: "Poltekkes Kemenkes Jakarta III", wilayah: "JAWA" },
+      { nama: "Poltekkes Kemenkes Banten", wilayah: "JAWA" },
+      { nama: "Poltekkes Kemenkes Semarang", wilayah: "JAWA" },
+      { nama: "Poltekkes Kemenkes Surakarta", wilayah: "JAWA" },
+      { nama: "Poltekkes Kemenkes Yogyakarta", wilayah: "JAWA" },
+      { nama: "Poltekkes Kemenkes Surabaya", wilayah: "JAWA" },
+      { nama: "Poltekkes Kemenkes Malang", wilayah: "JAWA" },
+      { nama: "Poltekkes Kemenkes Denpasar", wilayah: "JAWA" },
+      { nama: "Poltekkes Kemenkes Aceh", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Medan", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Padang", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Riau", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Tanjungpinang", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Jambi", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Palembang", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Pangkalpinang", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Bengkulu", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Tanjungkarang", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Mataram", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Kupang", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Pontianak", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Palangkaraya", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Banjarmasin", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Kalimantan Timur", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Manado", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Gorontalo", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Palu", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Mamuju", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Makassar", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Kendari", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Maluku", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Ternate", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Jayapura", wilayah: "LUAR_JAWA" },
+      { nama: "Poltekkes Kemenkes Sorong", wilayah: "LUAR_JAWA" }
+    ];
+
+    const PRODI_POLTEKKES_UMUM = [
+      { prodi: "Keperawatan", jenjang: "D3" },
+      { prodi: "Keperawatan + Profesi Ners", jenjang: "Sarjana Terapan (D4)" },
+      { prodi: "Kebidanan", jenjang: "D3" },
+      { prodi: "Kebidanan + Profesi Bidan", jenjang: "Sarjana Terapan (D4)" },
+      { prodi: "Gizi", jenjang: "D3" },
+      { prodi: "Gizi dan Dietetika", jenjang: "Sarjana Terapan (D4)" },
+      { prodi: "Teknologi Laboratorium Medis (Analis Kesehatan)", jenjang: "D3 / D4" },
+      { prodi: "Farmasi", jenjang: "D3" },
+      { prodi: "Kesehatan Gigi", jenjang: "D3 / D4" },
+      { prodi: "Sanitasi / Kesehatan Lingkungan", jenjang: "D3 / D4" },
+      { prodi: "Promosi Kesehatan", jenjang: "Sarjana Terapan (D4)" },
+      { prodi: "Teknik Elektromedik / Radiologi / Fisioterapi", jenjang: "D3 / D4" }
+    ];
+
+    const MASTER_POLTEKKES = [];
+    let polId = 1000;
+    KAMPUS_POLTEKKES_LIST.forEach(k => {
+      PRODI_POLTEKKES_UMUM.forEach(p => {
+        MASTER_POLTEKKES.push({ id: polId++, kampus: k.nama, wilayah: k.wilayah, prodi: p.prodi, jenjang: p.jenjang });
+      });
+    });
+
+    let currentSiswa = null;
+    let selectedJalurUtama = "";
+    let pilihanS1 = [];
+    let pilihanDiploma = [];
+    let pilihanKedinasan = [];
+    let pilihanPoltekkes = [];
+    let pilihanCadanganList = [];
+    let gdrivePortofolioUrl = "#";
+    let waPortoOlahragaUrl = "https://chat.whatsapp.com//Lf7lxlVVAeX48jtkldnNjp?s=sw&p=a&iam=2";
+    let waPortoSeniUrl = "https://chat.whatsapp.com/LOsmYI858oT4XQs3OSiU0W";
+    let suratPernyataanSnbpUrl = "https://drive.google.com/file/d/1R7XWnbS0_qdm0aMhs78ApdkUgw4pGsOa/view?usp=sharing";
+    let sidebarMini = false;
+
+    function toggleSidebar() {
+      const sb = document.getElementById('appSidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      if (window.innerWidth < 1024) {
+        sb.classList.toggle('-translate-x-full');
+        bd.classList.toggle('hidden');
+      } else {
+        sidebarMini = !sidebarMini;
+        sb.classList.toggle('w-72', !sidebarMini);
+        sb.classList.toggle('w-20', sidebarMini);
+        document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden', sidebarMini));
+      }
+    }
 
     window.onload = function() {
-      loadDashboardData(true);
-      startRealtimePolling();
+      initKedinasanDropdown();
+      renderTabelKedinasan('utama');
+      renderTabelKedinasan('cadangan');
+      rebuildDropdownPoltekkes('utama');
+      rebuildDropdownPoltekkes('cadangan');
+      document.getElementById('bannerLoadingDB').classList.remove('hidden');
+
+      fetch(`${API_BASE}?action=init`)
+        .then(r => r.json())
+        .then(res => {
+          document.getElementById('bannerLoadingDB').classList.add('hidden');
+          gdrivePortofolioUrl = res.gdriveUrl;
+          document.getElementById('linkGdrivePorto').href = gdrivePortofolioUrl;
+          if (res.waPortoOlahragaUrl && res.waPortoOlahragaUrl.trim() !== "") waPortoOlahragaUrl = res.waPortoOlahragaUrl.trim();
+          if (res.waPortoSeniUrl && res.waPortoSeniUrl.trim() !== "") waPortoSeniUrl = res.waPortoSeniUrl.trim();
+          document.getElementById('linkWaPortoOlahraga').href = waPortoOlahragaUrl;
+          document.getElementById('linkWaPortoSeni').href = waPortoSeniUrl;
+          if (res.suratPernyataanSnbpUrl && res.suratPernyataanSnbpUrl.trim() !== "") suratPernyataanSnbpUrl = res.suratPernyataanSnbpUrl.trim();
+          const btnSuratInit = document.getElementById('btnDownloadSuratPernyataan');
+          if (btnSuratInit) btnSuratInit.href = suratPernyataanSnbpUrl;
+
+          if (res.bgUrl && res.bgUrl.trim() !== "") {
+            document.body.style.background = `linear-gradient(rgba(30, 27, 75, 0.2), rgba(30, 27, 75, 0.2)), url("${res.bgUrl.trim()}")`;
+            document.body.style.backgroundSize = 'cover';
+            document.body.style.backgroundPosition = 'center';
+            document.body.style.backgroundAttachment = 'fixed';
+          }
+          if (res.logoUrl && res.logoUrl.trim() !== "") {
+            ['Sidebar', 'Footer'].forEach(pos => {
+              const img = document.getElementById('imgLogo' + pos);
+              const fb = document.getElementById('fallbackLogo' + pos);
+              img.src = res.logoUrl.trim();
+              img.classList.remove('hidden');
+              fb.classList.add('hidden');
+            });
+          }
+          if (res.dynamicProdi && res.dynamicProdi.length > 0) MASTER_PRODI = res.dynamicProdi;
+          rebuildDropdownProvinsi('utama');
+          rebuildDropdownProvinsi('cadangan');
+          rebuildDropdownPTN('utama');
+          rebuildDropdownPTN('cadangan');
+          renderTabelProdi();
+          renderTabelProdiCadangan();
+        })
+        .catch(err => {
+          document.getElementById('bannerLoadingDB').classList.add('hidden');
+          console.error("Gagal memuat init data:", err);
+        });
     };
 
-    function startRealtimePolling() {
-      if (pollTimer) clearInterval(pollTimer);
-      pollTimer = setInterval(() => {
-        if (isRealtimeOn) loadDashboardData(false);
-      }, 10000);
-    }
-
-    function toggleRealtime() {
-      isRealtimeOn = !isRealtimeOn;
-      const dot = document.getElementById('liveDot');
-      const txt = document.getElementById('liveText');
-      const btn = document.getElementById('btnLive');
-      if (isRealtimeOn) {
-        dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
-        txt.innerText = "Live (10s)";
-        btn.classList.remove('text-slate-500');
-        btn.classList.add('text-emerald-700');
-        loadDashboardData(false);
-      } else {
-        dot.className = "w-2 h-2 rounded-full bg-slate-400";
-        txt.innerText = "Paused";
-        btn.classList.remove('text-emerald-700');
-        btn.classList.add('text-slate-500');
+    function goToPage(step) {
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById('page' + i).classList.add('hidden');
+        const sItem = document.getElementById('sideStep' + i);
+        const badge = sItem.querySelector('span');
+        if (i === step) {
+          sItem.className = "flex items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-white text-indigo-900 font-extrabold shadow-md";
+          badge.className = "w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px] shrink-0";
+        } else if (i < step) {
+          sItem.className = "flex items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-white/25 text-white font-bold";
+          badge.className = "w-5 h-5 rounded-full bg-emerald-400 text-indigo-950 flex items-center justify-center text-[10px] shrink-0 font-extrabold";
+        } else {
+          sItem.className = "flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-white/85 font-semibold";
+          badge.className = "w-5 h-5 rounded-full bg-white/25 text-white flex items-center justify-center text-[10px] shrink-0";
+        }
       }
-    }
-
-    function switchTab(tab) {
-      const secOver = document.getElementById('sectionOverview');
-      const secTable = document.getElementById('sectionTable');
-      const btnOver = document.getElementById('tabBtnOverview');
-      const btnTable = document.getElementById('tabBtnTable');
-
-      if (tab === 'overview') {
-        secOver.classList.remove('hidden');
-        secTable.classList.add('hidden');
-        btnOver.classList.add('active');
-        btnOver.classList.remove('text-slate-700');
-        btnTable.classList.remove('active');
-        btnTable.classList.add('text-slate-700');
-      } else {
-        secOver.classList.add('hidden');
-        secTable.classList.remove('hidden');
-        btnTable.classList.add('active');
-        btnTable.classList.remove('text-slate-700');
-        btnOver.classList.remove('active');
-        btnOver.classList.add('text-slate-700');
-      }
+      document.getElementById('page' + step).classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function bersihkanTeksKuota(text) {
-      if (!text || text === '-') return '-';
-      return String(text).replace(/\s*\(Kuota:\s*[^)]+\)/gi, '').trim();
-    }
-
-    function ekstrakKampus(text) {
-      if (!text || text === '-') return '';
-      return String(text).split('(')[0].split('-')[0].trim();
-    }
-
-    function ekstrakProdi(text) {
-      if (!text || text === '-') return '';
-      const clean = bersihkanTeksKuota(text);
-      const parts = clean.split(' - ');
-      if (parts.length > 1) return parts.slice(1).join(' - ').replace(/\[.*?\]/g, '').trim();
-      return clean.replace(/\[.*?\]/g, '').trim();
-    }
-
-    function renderTop10List(containerId, countObj, badgeClass) {
-      const el = document.getElementById(containerId);
-      const entries = Object.entries(countObj || {}).sort((a, b) => b[1] - a[1]).slice(0, 10);
-      if (entries.length === 0) {
-        el.innerHTML = `<p class="text-[11px] text-slate-500 italic py-2">Belum ada data pilihan.</p>`;
-        return;
-      }
-      el.innerHTML = entries.map(([name, cnt], idx) => `
-        <div class="glass-sub rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-5 h-5 rounded-md ${badgeClass} text-[10px] font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
-            <p class="text-[11px] font-bold text-slate-800 truncate" title="${name}">${name}</p>
-          </div>
-          <span class="text-[10px] font-extrabold text-slate-600 shrink-0">${cnt}x</span>
-        </div>
-      `).join('');
-    }
-
-    function hitungAnalitikDetail(records) {
-      const ptnSlot = [{}, {}, {}, {}];
-      const jurS1 = {};
-      const jurD4 = {};
-      const jurD3 = {};
-
-      records.forEach(r => {
-        const listPilihan = [r.s1_1, r.s1_2, r.dip_1, r.dip_2].filter(x => x && x !== '-');
-        listPilihan.slice(0, 4).forEach((item, idx) => {
-          const kampus = ekstrakKampus(item);
-          if (kampus) ptnSlot[idx][kampus] = (ptnSlot[idx][kampus] || 0) + 1;
-        });
-
-        [r.s1_1, r.s1_2].forEach(item => {
-          if (item && item !== '-') {
-            const p = ekstrakProdi(item);
-            if (p) jurS1[p] = (jurS1[p] || 0) + 1;
-          }
-        });
-
-        [r.dip_1, r.dip_2].forEach(item => {
-          if (item && item !== '-') {
-            const up = String(item).toUpperCase();
-            const p = ekstrakProdi(item);
-            if (!p) return;
-            if (up.includes('[D4') || up.includes('(D4') || up.includes('D4 ')) jurD4[p] = (jurD4[p] || 0) + 1;
-            else if (up.includes('[D3') || up.includes('(D3') || up.includes('D3 ')) jurD3[p] = (jurD3[p] || 0) + 1;
-          }
-        });
-
-        if (r.detailCadangan && r.detailCadangan !== '-') {
-          String(r.detailCadangan).split('|').forEach(seg => {
-            const s = seg.trim();
-            if (!s) return;
-            const up = s.toUpperCase();
-            const p = ekstrakProdi(s);
-            if (!p) return;
-            if (up.includes('[S1')) jurS1[p] = (jurS1[p] || 0) + 1;
-            else if (up.includes('[D4')) jurD4[p] = (jurD4[p] || 0) + 1;
-            else if (up.includes('[D3')) jurD3[p] = (jurD3[p] || 0) + 1;
-          });
-        }
+    function resetFormSiswa() {
+      currentSiswa = null; selectedJalurUtama = ""; pilihanS1 = []; pilihanDiploma = [];
+      pilihanKedinasan = []; pilihanPoltekkes = []; pilihanCadanganList = [];
+      document.getElementById('activeStudentBar').classList.add('hidden');
+      document.getElementById('sideGreetingName').innerText = "Silakan Verifikasi NISN";
+      document.getElementById('inputNISN').value = "";
+      document.getElementById('nisnError').classList.add('hidden');
+      document.getElementById('boxProfilSiswa').classList.add('hidden');
+      document.getElementById('boxSuratPernyataanSNBP').classList.add('hidden');
+      document.getElementById('boxInfoRiwayat').classList.add('hidden');
+      document.getElementById('badgePernahIsi').classList.add('hidden');
+      document.getElementById('inputHP').value = "";
+      document.getElementById('inputEmail').value = "";
+      document.getElementById('inputMedsos').value = "";
+      document.getElementById('selectJalurCadangan').value = "";
+      document.querySelectorAll('.jalur-card').forEach(c => c.classList.remove('active'));
+      ['searchProdi', 'searchKedinasan', 'searchPoltekkes', 'manual1', 'manual2',
+       'searchProdiCadangan', 'searchKedCadangan', 'searchPolCadangan', 'manualCadangan1', 'manualCadangan2'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.value = "";
       });
-
-      renderTop10List('listPtnFav1', ptnSlot[0], 'bg-indigo-100 text-indigo-800');
-      renderTop10List('listPtnFav2', ptnSlot[1], 'bg-violet-100 text-violet-800');
-      renderTop10List('listPtnFav3', ptnSlot[2], 'bg-cyan-100 text-cyan-800');
-      renderTop10List('listPtnFav4', ptnSlot[3], 'bg-teal-100 text-teal-800');
-
-      renderTop10List('listJurS1', jurS1, 'bg-indigo-100 text-indigo-800');
-      renderTop10List('listJurD4', jurD4, 'bg-teal-100 text-teal-800');
-      renderTop10List('listJurD3', jurD3, 'bg-amber-100 text-amber-800');
+      const btnSubmit = document.getElementById('btnSubmit');
+      btnSubmit.querySelector('span').innerText = "Simpan & Kirim Data";
+      btnSubmit.disabled = false;
+      renderDaftarTerpilih(); renderKedinasanTerpilih(); renderPoltekkesTerpilih(); renderCadanganTerpilih();
+      goToPage(1);
     }
 
-    function loadDashboardData(showLoader = false) {
-      if (showLoader) {
-        document.getElementById('loadingBanner').classList.remove('hidden');
-        document.getElementById('iconRefresh').classList.add('animate-spin');
-      }
+    function verifikasiNISN() {
+      const nisn = document.getElementById('inputNISN').value.trim();
+      if (!nisn) return alert("Masukkan NISN terlebih dahulu!");
+      const btn = document.getElementById('btnCekNISN');
+      btn.querySelector('span').innerText = "Mengecek...";
+      btn.disabled = true;
 
-      fetch(API_URL)
-        .then(res => res.json())
-        .then(data => {
-          if (showLoader) {
-            document.getElementById('loadingBanner').classList.add('hidden');
-            document.getElementById('iconRefresh').classList.remove('animate-spin');
+      fetch(`${API_BASE}?action=ceknisn&nisn=${encodeURIComponent(nisn)}`)
+        .then(r => r.json())
+        .then(res => {
+          btn.querySelector('span').innerText = "Cek Data NISN";
+          btn.disabled = false;
+          if (!res.found) {
+            document.getElementById('nisnError').innerText = res.message;
+            document.getElementById('nisnError').classList.remove('hidden');
+            document.getElementById('boxProfilSiswa').classList.add('hidden');
+            document.getElementById('boxSuratPernyataanSNBP').classList.add('hidden');
+            document.getElementById('activeStudentBar').classList.add('hidden');
+            return;
           }
-          if (!data || !data.records) return;
+          currentSiswa = res;
+          document.getElementById('nisnError').classList.add('hidden');
+          document.getElementById('activeStudentBar').classList.remove('hidden');
+          document.getElementById('barNamaSiswa').innerText = res.nama;
+          document.getElementById('barKelasSiswa').innerText = res.kelas;
+          document.getElementById('barNisnSiswa').innerText = "NISN: " + res.nisn;
+          document.getElementById('sideGreetingName').innerText = `${res.nama} (${res.kelas})`;
+          document.getElementById('dispNama').innerText = res.nama;
+          document.getElementById('dispKelas').innerText = res.kelas;
+          const dispStatusEl = document.getElementById('dispStatus');
+          const rankingText = String(res.rankingEligible || '');
+          dispStatusEl.innerText = rankingText;
+          const isNonEligible = /non[\s-]*eligible|tidak\s*eligible/i.test(rankingText);
+          dispStatusEl.className = isNonEligible
+            ? "text-xs font-bold bg-red-600 text-white px-3 py-0.5 rounded-full"
+            : "text-xs font-bold bg-emerald-600 text-white px-3 py-0.5 rounded-full";
 
-          const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-          document.getElementById('lastUpdateText').innerText = `Sync: ${nowStr}`;
-
-          const newHash = `${data.totalSiswa}_${data.totalPortofolio}_${data.records.length}_${(data.records[0] && data.records[0].waktu) || ''}`;
-          if (!showLoader && newHash === lastDataHash) return;
-          lastDataHash = newHash;
-
-          if (data.bgUrl && data.bgUrl.trim() !== "") {
-            document.body.style.background = `linear-gradient(rgba(224,231,255,0.45), rgba(243,232,255,0.45)), url("${data.bgUrl.trim()}")`;
-            document.body.style.backgroundSize = 'cover';
-            document.body.style.backgroundAttachment = 'fixed';
+          const boxSurat = document.getElementById('boxSuratPernyataanSNBP');
+          const btnSurat = document.getElementById('btnDownloadSuratPernyataan');
+          if (!isNonEligible && /eligible/i.test(rankingText)) {
+            boxSurat.classList.remove('hidden');
+            btnSurat.href = res.suratPernyataanSnbpUrl || suratPernyataanSnbpUrl;
+          } else {
+            boxSurat.classList.add('hidden');
           }
-          if (data.logoUrl && data.logoUrl.trim() !== "") {
-            const img = document.getElementById('imgLogoTop');
-            const fb = document.getElementById('fallbackLogoTop');
-            img.src = data.logoUrl.trim();
-            img.classList.remove('hidden');
-            fb.classList.add('hidden');
+          document.getElementById('dispMapel').innerText = res.mapelPeminatan;
+          document.getElementById('dispRapor').innerText = res.nilaiRapor;
+          document.getElementById('dispJumlahEligible').innerText = res.statusEligible;
+          document.getElementById('btnDownloadSertifikat').href = res.sertifikatPdfUrl || "#";
+          document.getElementById('inputHP').value = res.noHp;
+          document.getElementById('inputEmail').value = res.email;
+
+          if (res.riwayat) {
+            document.getElementById('badgePernahIsi').classList.remove('hidden');
+            document.getElementById('barStatusRiwayat').classList.remove('hidden');
+            document.getElementById('boxInfoRiwayat').classList.remove('hidden');
+            document.getElementById('inputMedsos').value = res.riwayat.medsos || '';
+            const ringkasanLama = [
+              `Jalur Utama: <b>${res.riwayat.jalurUtama}</b>`,
+              res.riwayat.s1_1 !== '-' ? `S1: ${res.riwayat.s1_1}` : '',
+              res.riwayat.dip_1 !== '-' ? `Diploma: ${res.riwayat.dip_1}` : '',
+              res.riwayat.manual !== '-' ? `Pilihan: ${res.riwayat.manual}` : ''
+            ].filter(Boolean).join(' • ');
+            document.getElementById('textRingkasanRiwayat').innerHTML = ringkasanLama;
+          } else {
+            document.getElementById('badgePernahIsi').classList.add('hidden');
+            document.getElementById('barStatusRiwayat').classList.add('hidden');
+            document.getElementById('boxInfoRiwayat').classList.add('hidden');
           }
-
-          allRecords = data.records || [];
-          document.getElementById('statTotal').innerText = data.totalSiswa || allRecords.length;
-          document.getElementById('statPorto').innerText = data.totalPortofolio || 0;
-
-          const jalurEntries = Object.entries(data.jalurCount || {}).sort((a, b) => b[1] - a[1]);
-          document.getElementById('statTopJalur').innerText = jalurEntries.length ? `${jalurEntries[0][0]} (${jalurEntries[0][1]})` : '-';
-
-          const ptnEntries = Object.entries(data.ptnCount || {}).sort((a, b) => b[1] - a[1]);
-          document.getElementById('statTopPTN').innerText = ptnEntries.length ? `${ptnEntries[0][0]} (${ptnEntries[0][1]})` : '-';
-
-          hitungAnalitikDetail(allRecords);
-
-          const selKelas = document.getElementById('bkFilterKelas');
-          const oldVal = selKelas.value;
-          const uniqueKelas = [...new Set(allRecords.map(r => r.kelas))].sort();
-          selKelas.innerHTML = '<option value="ALL">Semua Kelas</option>';
-          uniqueKelas.forEach(k => selKelas.innerHTML += `<option value="${k}">${k}</option>`);
-          if (uniqueKelas.includes(oldVal)) selKelas.value = oldVal;
-
-          const totalPorto = data.totalPortofolio || 0;
-          const totalNonPorto = Math.max(0, (data.totalSiswa || allRecords.length) - totalPorto);
-
-          renderCharts(data.jalurCount || {}, data.ptnCount || {}, data.kelasCount || {}, totalPorto, totalNonPorto);
-          applyFilters(showLoader);
+          document.getElementById('boxProfilSiswa').classList.remove('hidden');
         })
         .catch(err => {
-          console.error("Gagal memuat data:", err);
-          if (showLoader) {
-            document.getElementById('loadingBanner').classList.add('hidden');
-            document.getElementById('iconRefresh').classList.remove('animate-spin');
-          }
+          btn.querySelector('span').innerText = "Cek Data NISN";
+          btn.disabled = false;
+          alert("Gagal terhubung ke server. Pastikan koneksi internet lancar.");
+          console.error(err);
         });
     }
 
-    function renderCharts(jalurCount, ptnCount, kelasCount, totalPorto, totalNonPorto) {
-      const ctx1 = document.getElementById('chartJalur').getContext('2d');
-      if (chartJalurObj) chartJalurObj.destroy();
-      chartJalurObj = new Chart(ctx1, {
-        type: 'doughnut',
-        data: {
-          labels: Object.keys(jalurCount),
-          datasets: [{
-            data: Object.values(jalurCount),
-            backgroundColor: ['#4f46e5', '#06b6d4', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6'],
-            borderWidth: 2,
-            borderColor: 'rgba(255,255,255,0.85)'
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '66%',
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }
-        }
-      });
-
-      const topPTN = Object.entries(ptnCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
-      const ctxPtn = document.getElementById('chartPTN').getContext('2d');
-      if (chartPtnObj) chartPtnObj.destroy();
-      chartPtnObj = new Chart(ctxPtn, {
-        type: 'bar',
-        data: {
-          labels: topPTN.map(x => x[0].length > 18 ? x[0].substring(0, 18) + '...' : x[0]),
-          datasets: [{
-            label: 'Peminat',
-            data: topPTN.map(x => x[1]),
-            backgroundColor: 'rgba(124, 58, 237, 0.85)',
-            borderRadius: 6,
-            maxBarThickness: 22
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          indexAxis: 'y',
-          plugins: { legend: { display: false } },
-          scales: { x: { beginAtZero: true, ticks: { precision: 0, font: { size: 10 } } }, y: { ticks: { font: { size: 10 } } } }
-        }
-      });
-
-      const sortedKelas = Object.keys(kelasCount).sort();
-      const ctxKelas = document.getElementById('chartKelas').getContext('2d');
-      if (chartKelasObj) chartKelasObj.destroy();
-      chartKelasObj = new Chart(ctxKelas, {
-        type: 'bar',
-        data: {
-          labels: sortedKelas,
-          datasets: [{
-            label: 'Siswa',
-            data: sortedKelas.map(k => kelasCount[k]),
-            backgroundColor: 'rgba(6, 182, 212, 0.85)',
-            borderRadius: 6,
-            maxBarThickness: 28
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: { y: { beginAtZero: true, ticks: { precision: 0, font: { size: 10 } } }, x: { ticks: { font: { size: 10 } } } }
-        }
-      });
-
-      const ctxPorto = document.getElementById('chartPorto').getContext('2d');
-      if (chartPortoObj) chartPortoObj.destroy();
-      chartPortoObj = new Chart(ctxPorto, {
-        type: 'pie',
-        data: {
-          labels: ['Wajib', 'Tidak Wajib'],
-          datasets: [{
-            data: [totalPorto, totalNonPorto],
-            backgroundColor: ['#f59e0b', 'rgba(148,163,184,0.65)'],
-            borderWidth: 2,
-            borderColor: 'rgba(255,255,255,0.85)'
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }
-        }
-      });
+    function validasiPage2() {
+      const hp = document.getElementById('inputHP').value.trim();
+      const email = document.getElementById('inputEmail').value.trim();
+      const medsos = document.getElementById('inputMedsos').value.trim();
+      if (!hp || !email || !medsos) return alert("Mohon lengkapi No. WhatsApp, Email, dan Akun Media Sosial terlebih dahulu!");
+      goToPage(3);
     }
 
-    function resetFilters() {
-      document.getElementById('bkSearch').value = "";
-      document.getElementById('bkFilterKelas').value = "ALL";
-      document.getElementById('bkFilterJalur').value = "ALL";
-      document.getElementById('bkFilterPorto').value = "ALL";
-      applyFilters(true);
+    function pilihJalurCard(jalur, el) {
+      selectedJalurUtama = jalur;
+      document.querySelectorAll('.jalur-card').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
     }
 
-    function applyFilters(resetPage = false) {
-      if (resetPage) currentPage = 1;
-      const kw = document.getElementById('bkSearch').value.toLowerCase().trim();
-      const fKelas = document.getElementById('bkFilterKelas').value;
-      const fJalur = document.getElementById('bkFilterJalur').value;
-      const fPorto = document.getElementById('bkFilterPorto').value;
-
-      filteredRecords = allRecords.filter(r => {
-        if (fKelas !== 'ALL' && r.kelas !== fKelas) return false;
-        if (fJalur !== 'ALL' && r.jalurUtama !== fJalur) return false;
-        if (fPorto === 'WAJIB' && r.portofolio !== 'WAJIB PORTOFOLIO') return false;
-        if (fPorto === 'TIDAK' && r.portofolio === 'WAJIB PORTOFOLIO') return false;
-        if (kw) {
-          const blob = `${r.nama} ${r.nisn} ${r.kelas} ${r.s1_1} ${r.s1_2} ${r.dip_1} ${r.dip_2} ${r.manual} ${r.detailCadangan}`.toLowerCase();
-          if (!blob.includes(kw)) return false;
+    function validasiPage3() {
+      if (!selectedJalurUtama) return alert("Silakan pilih salah satu Jalur Prioritas Utama terlebih dahulu!");
+      pilihanS1 = []; pilihanDiploma = []; pilihanKedinasan = []; pilihanPoltekkes = []; pilihanCadanganList = [];
+      renderDaftarTerpilih(); renderTabelProdi(); renderKedinasanTerpilih(); renderTabelKedinasan('utama');
+      renderPoltekkesTerpilih(); renderTabelPoltekkes('utama'); renderCadanganTerpilih();
+      setTextSafe('badgeJalurAktif', "Jalur: " + selectedJalurUtama);
+      ['kontenPTN', 'kontenKedinasan', 'kontenPoltekkes', 'kontenManual'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+      if (['SNBP', 'SNBT (UTBK)', 'Mandiri PTN'].includes(selectedJalurUtama)) {
+        document.getElementById('kontenPTN')?.classList.remove('hidden');
+        setTextSafe('judulPage4', "Pilih PTN & Program Studi (" + selectedJalurUtama + ")");
+        if (selectedJalurUtama === 'SNBP') {
+          setTextSafe('maxPilihanLabel', "2");
+          setTextSafe('subjudulPage4', "Aturan SNBP: Maksimal 2 Prodi (S1 dan/atau Vokasi). Jika memilih 2 prodi, minimal 1 wajib di PTN Provinsi Jawa Barat.");
+        } else if (selectedJalurUtama === 'Mandiri PTN') {
+          setTextSafe('maxPilihanLabel', "2");
+          setTextSafe('subjudulPage4', "Aturan Mandiri PTN: Maksimal 2 Pilihan Program Studi (S1 atau Diploma).");
+        } else {
+          setTextSafe('maxPilihanLabel', "4");
+          setTextSafe('subjudulPage4', "Aturan SNBT: Maksimal 4 Prodi. Jika memilih 3–4 prodi, wajib ada kombinasi Vokasi & minimal 1 Diploma Tiga (D3) sesuai ketentuan SNPMB.");
         }
-        return true;
-      });
-
-      document.getElementById('statFiltered').innerText = filteredRecords.length;
-      renderTablePage();
-    }
-
-    function formatBadgeChoice(tag, text, colorClass) {
-      if (!text || text === '-') return '';
-      const cleanText = bersihkanTeksKuota(text);
-      return `
-        <div class="mb-1.5 last:mb-0 glass-sub rounded-xl p-2">
-          <span class="inline-block ${colorClass} text-[10px] font-extrabold px-2 py-0.5 rounded-md mb-0.5">${tag}</span>
-          <p class="text-[11px] font-semibold text-slate-800 leading-snug">${cleanText}</p>
-        </div>
-      `;
-    }
-
-    function formatRencanaCadangan(text) {
-      if (!text || text === '-') return `<span class="text-slate-500 italic text-[11px]">-</span>`;
-      const items = String(text).split('|').map(s => s.trim()).filter(Boolean);
-      if (items.length === 0) return `<span class="text-slate-500">-</span>`;
-      return items.map((item, idx) =>
-        formatBadgeChoice(`Cadangan • Pilihan ${idx + 1}`, item, 'bg-amber-100/90 text-amber-800')
-      ).join('');
-    }
-
-    function renderTablePage() {
-      const pageSize = parseInt(document.getElementById('pageSizeSelect').value, 10);
-      const totalItems = filteredRecords.length;
-      const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
-      if (currentPage > totalPages) currentPage = totalPages;
-
-      const startIdx = (currentPage - 1) * pageSize;
-      const endIdx = Math.min(startIdx + pageSize, totalItems);
-      const pageSlice = filteredRecords.slice(startIdx, endIdx);
-
-      document.getElementById('paginationInfo').innerText = totalItems === 0
-        ? "Tidak ada data yang cocok"
-        : `Menampilkan ${startIdx + 1} - ${endIdx} dari ${totalItems} siswa`;
-      document.getElementById('pageIndicator').innerText = `Hal ${currentPage} / ${totalPages}`;
-      document.getElementById('btnPrevPage').disabled = (currentPage <= 1);
-      document.getElementById('btnNextPage').disabled = (currentPage >= totalPages);
-
-      const tbody = document.getElementById('tbodyBK');
-      if (pageSlice.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-slate-600 font-medium">Data siswa tidak ditemukan.</td></tr>`;
-        return;
+      } else if (selectedJalurUtama === 'Sekolah Kedinasan & TNI/Polri') {
+        document.getElementById('kontenKedinasan')?.classList.remove('hidden');
+        setTextSafe('judulPage4', "Pilih Sekolah Kedinasan / AKMIL / AAU / AAL / AKPOL");
+        setTextSafe('subjudulPage4', "Pilih maksimal 2 instansi kedinasan atau akademi TNI/Polri tujuanmu.");
+      } else if (selectedJalurUtama === 'Poltekkes Kemenkes') {
+        document.getElementById('kontenPoltekkes')?.classList.remove('hidden');
+        setTextSafe('judulPage4', "Pilih Poltekkes Kemenkes & Jurusan");
+        setTextSafe('subjudulPage4', "Pilih maksimal 2 program studi dari 38 Poltekkes Kemenkes se-Indonesia.");
+      } else {
+        document.getElementById('kontenManual')?.classList.remove('hidden');
+        setTextSafe('judulPage4', "Isi Pilihan Perguruan Tinggi Swasta (PTS)");
+        setTextSafe('subjudulPage4', "Tuliskan nama PTS dan jurusan yang diminati.");
       }
 
-      tbody.innerHTML = pageSlice.map(r => {
-        const htmlS1 = (r.s1_1 !== '-' || r.s1_2 !== '-')
-          ? formatBadgeChoice('S1 • Pilihan 1', r.s1_1, 'bg-indigo-100/90 text-indigo-800') +
-            formatBadgeChoice('S1 • Pilihan 2', r.s1_2, 'bg-indigo-100/90 text-indigo-800')
-          : `<span class="text-slate-500 italic text-[11px]">Tidak memilih S1</span>`;
-
-        let htmlDiplomaAtauLainnya = '';
-        if (r.dip_1 !== '-' || r.dip_2 !== '-') {
-          htmlDiplomaAtauLainnya =
-            formatBadgeChoice('D3/D4 • Pilihan 1', r.dip_1, 'bg-teal-100/90 text-teal-800') +
-            formatBadgeChoice('D3/D4 • Pilihan 2', r.dip_2, 'bg-teal-100/90 text-teal-800');
-        } else if (r.manual && r.manual !== '-') {
-          htmlDiplomaAtauLainnya = formatBadgeChoice(r.jalurUtama, r.manual, 'bg-purple-100/90 text-purple-800');
+      const cadangan = document.getElementById('selectJalurCadangan')?.value || '';
+      const boxCadangan = document.getElementById('boxDetailCadangan');
+      ['cadanganPTN', 'cadanganKedinasan', 'cadanganPoltekkes', 'cadanganManual'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+      if (cadangan && cadangan !== 'Bekerja / Wirausaha' && boxCadangan) {
+        boxCadangan.classList.remove('hidden');
+        setTextSafe('labelJalurCadangan', cadangan);
+        renderCadanganTerpilih();
+        if (['SNBT (UTBK)', 'Mandiri PTN'].includes(cadangan)) {
+          document.getElementById('cadanganPTN')?.classList.remove('hidden');
+          document.getElementById('wrapperListCadangan')?.classList.remove('hidden');
+          renderTabelProdiCadangan();
+        } else if (cadangan === 'Sekolah Kedinasan & TNI/Polri') {
+          document.getElementById('cadanganKedinasan')?.classList.remove('hidden');
+          document.getElementById('wrapperListCadangan')?.classList.remove('hidden');
+          renderTabelKedinasan('cadangan');
+        } else if (cadangan === 'Poltekkes Kemenkes') {
+          document.getElementById('cadanganPoltekkes')?.classList.remove('hidden');
+          document.getElementById('wrapperListCadangan')?.classList.remove('hidden');
+          renderTabelPoltekkes('cadangan');
         } else {
-          htmlDiplomaAtauLainnya = `<span class="text-slate-500 italic text-[11px]">Tidak memilih Diploma</span>`;
+          document.getElementById('cadanganManual')?.classList.remove('hidden');
+          document.getElementById('wrapperListCadangan')?.classList.add('hidden');
         }
+      } else if (boxCadangan) boxCadangan.classList.add('hidden');
+      goToPage(4);
+    }
 
-        return `
-          <tr class="hover:bg-white/45 align-top transition-colors">
-            <td data-label="Siswa" class="p-3.5">
-              <div>
-                <p class="font-extrabold text-slate-900 text-xs">${r.nama}</p>
-                <span class="inline-block mt-1 glass-sub text-indigo-800 text-[10px] font-bold px-2 py-0.5 rounded-md">${r.kelas} • ${r.nisn}</span>
-                <p class="text-[10px] text-slate-600 mt-1">WA: ${r.noHp}</p>
-                <p class="text-[10px] text-slate-500">${r.waktu}</p>
-              </div>
-            </td>
-            <td data-label="Jalur" class="p-3.5">
-              <div>
-                <span class="inline-block bg-indigo-600/90 text-white px-2.5 py-1 rounded-lg font-extrabold text-[11px] shadow-xs">${r.jalurUtama}</span>
-                <div class="mt-2">
-                  <span class="text-[10px] text-slate-500 block uppercase font-bold">Cadangan:</span>
-                  <span class="text-[11px] font-bold text-slate-800">${r.jalurCadangan}</span>
-                </div>
-              </div>
-            </td>
-            <td data-label="Pilihan Sarjana (S1)" class="p-3.5">${htmlS1}</td>
-            <td data-label="Pilihan Diploma / Lainnya" class="p-3.5">${htmlDiplomaAtauLainnya}</td>
-            <td data-label="Rencana Cadangan" class="p-3.5">${formatRencanaCadangan(r.detailCadangan)}</td>
-            <td data-label="Portofolio" class="p-3.5 text-center">
-              ${r.portofolio === 'WAJIB PORTOFOLIO'
-                ? '<span class="inline-block bg-amber-100/90 text-amber-800 border border-amber-300 font-extrabold px-2.5 py-1 rounded-full text-[10px]">Wajib</span>'
-                : '<span class="text-slate-500">-</span>'}
-            </td>
-          </tr>
-        `;
+    function rebuildDropdownProvinsi(target) {
+      const selProv = document.getElementById(target === 'utama' ? 'filterProvinsi' : 'filterProvCadangan');
+      const uniqueProvs = [...new Set(MASTER_PRODI.map(x => x.provinsi))].sort((a, b) => a === 'Jawa Barat' ? -1 : b === 'Jawa Barat' ? 1 : a.localeCompare(b));
+      selProv.innerHTML = '<option value="ALL">Semua Provinsi (Nasional)</option>';
+      uniqueProvs.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p;
+        opt.textContent = p === 'Jawa Barat' ? 'Jawa Barat (Dalam Provinsi)' : p;
+        selProv.appendChild(opt);
+      });
+    }
+
+    function rebuildDropdownPTN(target) {
+      const fProv = document.getElementById(target === 'utama' ? 'filterProvinsi' : 'filterProvCadangan').value;
+      const selPTN = document.getElementById(target === 'utama' ? 'filterPTN' : 'filterPTNCadangan');
+      selPTN.innerHTML = '<option value="ALL">Semua PTN / Politeknik</option>';
+      const filteredData = fProv === 'ALL' ? MASTER_PRODI : MASTER_PRODI.filter(x => x.provinsi === fProv);
+      const groupedByProv = {};
+      filteredData.forEach(item => { if (!groupedByProv[item.provinsi]) groupedByProv[item.provinsi] = new Set(); groupedByProv[item.provinsi].add(item.ptn); });
+      Object.keys(groupedByProv).sort((a, b) => a === 'Jawa Barat' ? -1 : b === 'Jawa Barat' ? 1 : a.localeCompare(b)).forEach(prov => {
+        const grp = document.createElement('optgroup'); grp.label = `Provinsi ${prov}`;
+        [...groupedByProv[prov]].forEach(ptn => { const opt = document.createElement('option'); opt.value = ptn; opt.textContent = ptn; grp.appendChild(opt); });
+        selPTN.appendChild(grp);
+      });
+    }
+
+    function onProvinsiChange(target) { rebuildDropdownPTN(target); if (target === 'utama') renderTabelProdi(); else renderTabelProdiCadangan(); }
+
+    function renderTabelProdi() {
+      const fPTN = document.getElementById('filterPTN').value;
+      const fProv = document.getElementById('filterProvinsi').value;
+      const fJenjang = document.getElementById('filterJenjang').value;
+      const keyword = document.getElementById('searchProdi').value.toLowerCase().trim();
+      const filtered = MASTER_PRODI.filter(item => {
+        if (fPTN !== 'ALL' && item.ptn !== fPTN) return false;
+        if (fProv !== 'ALL' && item.provinsi !== fProv) return false;
+        if (fJenjang !== 'ALL' && item.kategori !== fJenjang) return false;
+        if (keyword && !item.prodi.toLowerCase().includes(keyword) && !item.ptn.toLowerCase().includes(keyword) && !item.provinsi.toLowerCase().includes(keyword)) return false;
+        return true;
+      });
+      const tbody = document.getElementById('tbodyProdi');
+      if (filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-500">Program studi tidak ditemukan. Coba ubah filter pencarian.</td></tr>`; return; }
+      tbody.innerHTML = filtered.slice(0, 150).map(item => {
+        const provBadge = item.provinsi === 'Jawa Barat'
+          ? `<span class="inline-block mt-1 bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">${item.provinsi}</span>`
+          : `<span class="inline-block mt-1 bg-indigo-50 text-indigo-700 border border-indigo-200/70 text-[10px] font-bold px-2 py-0.5 rounded-md">${item.provinsi}</span>`;
+        const jenjangBadge = item.kategori === 'S1'
+          ? `<span class="inline-block bg-indigo-100 text-indigo-800 text-[10px] font-bold px-2 py-0.5 rounded-md">${item.jenjangLabel}</span>`
+          : `<span class="inline-block bg-teal-100 text-teal-800 text-[10px] font-bold px-2 py-0.5 rounded-md">${item.jenjangLabel}</span>`;
+        const portoBadge = item.portofolio ? `<span class="inline-block bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full">${item.jenisPortofolio}</span>` : `<span class="text-slate-400">-</span>`;
+        const sudahDipilih = [...pilihanS1, ...pilihanDiploma].some(p => p.id === item.id);
+        const btnAksi = sudahDipilih ? `<span class="inline-block bg-slate-200 text-slate-600 text-[11px] font-bold px-3 py-1 rounded-lg">Terpilih</span>` : `<button onclick="tambahProdi(${item.id})" class="btn-lux-primary text-white text-[11px] font-bold px-3.5 py-1.5 rounded-lg whitespace-nowrap">+ Pilih</button>`;
+        return `<tr class="hover:bg-white/80 transition-colors"><td data-label="PTN & Provinsi" class="p-3 font-bold text-slate-800"><div>${item.ptn}<br>${provBadge}</div></td><td data-label="Program Studi" class="p-3 font-semibold text-slate-800">${item.prodi}</td><td data-label="Jenjang" class="p-3">${jenjangBadge}</td><td data-label="Portofolio" class="p-3 text-center">${portoBadge}</td><td data-label="Aksi" class="p-3 text-center">${btnAksi}</td></tr>`;
       }).join('');
     }
 
-    function changePage(delta) {
-      currentPage += delta;
-      renderTablePage();
+    function renderTabelProdiCadangan() {
+      const fPTN = document.getElementById('filterPTNCadangan').value;
+      const fProv = document.getElementById('filterProvCadangan').value;
+      const keyword = document.getElementById('searchProdiCadangan').value.toLowerCase().trim();
+      const filtered = MASTER_PRODI.filter(item => {
+        if (fPTN !== 'ALL' && item.ptn !== fPTN) return false;
+        if (fProv !== 'ALL' && item.provinsi !== fProv) return false;
+        if (keyword && !item.prodi.toLowerCase().includes(keyword) && !item.ptn.toLowerCase().includes(keyword)) return false;
+        return true;
+      });
+      document.getElementById('tbodyProdiCadangan').innerHTML = filtered.slice(0, 100).map(item => {
+        const terpilih = pilihanCadanganList.some(c => c.key === 'PTN_' + item.id);
+        const safeLabel = `${item.ptn} (${item.provinsi}) - ${item.prodi} [${item.jenjangLabel}]`.replace(/'/g, "\'");
+        return `<tr class="hover:bg-amber-50/60"><td data-label="PTN & Provinsi" class="p-2.5 font-bold text-slate-800"><div>${item.ptn}<br><span class="text-[10px] font-semibold text-indigo-700">${item.provinsi}</span></div></td><td data-label="Program Studi" class="p-2.5 text-slate-700 font-medium">${item.prodi}</td><td data-label="Jenjang" class="p-2.5">${item.jenjangLabel}</td><td data-label="Aksi" class="p-2.5 text-center">${terpilih ? `<span class="bg-slate-200 text-slate-600 text-[10px] font-bold px-2.5 py-1 rounded-lg">Terpilih</span>` : `<button onclick="tambahCadangan('PTN_${item.id}', '${safeLabel}', ${item.id})" class="btn-lux-primary text-white text-[10px] font-bold px-3 py-1 rounded-lg">+ Pilih</button>`}</td></tr>`;
+      }).join('');
     }
 
-    function exportToExcel() {
-      if (filteredRecords.length === 0) return;
+    function cekApakahD3(item) {
+      const lbl = String(item.jenjangLabel || '').toUpperCase();
+      return lbl.includes('D3') || lbl.includes('DIPLOMA III') || lbl.includes('DIPLOMA TIGA');
+    }
 
-      const excelData = filteredRecords.map(r => ({
-        "Waktu": r.waktu,
-        "NISN": r.nisn,
-        "Nama": r.nama,
-        "Kelas": r.kelas,
-        "No HP": r.noHp,
-        "Email": r.email,
-        "Medsos": r.medsos,
-        "Jalur Utama": r.jalurUtama,
-        "Jalur Cadangan": r.jalurCadangan,
-        "S1 Pilihan 1": bersihkanTeksKuota(r.s1_1),
-        "S1 Pilihan 2": bersihkanTeksKuota(r.s1_2),
-        "Diploma Pilihan 1": bersihkanTeksKuota(r.dip_1),
-        "Diploma Pilihan 2": bersihkanTeksKuota(r.dip_2),
-        "Manual / Non-PTN": r.manual,
-        "Rencana Cadangan": String(r.detailCadangan || '-').replace(/\|/g, ' ; '),
-        "Portofolio": r.portofolio
-      }));
+    function tambahProdi(id) {
+      const item = MASTER_PRODI.find(x => x.id === id);
+      const alertBox = document.getElementById('alertAturan');
+      alertBox.classList.add('hidden');
+      if (!item) return;
+      const kandidatSemua = [...pilihanS1, ...pilihanDiploma, item];
+      const totalBaru = kandidatSemua.length;
+      if (selectedJalurUtama === 'SNBP') {
+        if (totalBaru > 2) { alertBox.innerText = "Aturan SNBP: Maksimal hanya diperbolehkan memilih 2 Program Studi (boleh S1 dan/atau Vokasi)."; alertBox.classList.remove('hidden'); return; }
+        if (totalBaru === 2 && !kandidatSemua.some(p => p.provinsi === 'Jawa Barat')) { alertBox.innerText = "Aturan SNBP: Jika memilih 2 program studi, salah satu program studi WAJIB berada di PTN Provinsi Jawa Barat."; alertBox.classList.remove('hidden'); return; }
+      } else if (selectedJalurUtama === 'Mandiri PTN') {
+        if (totalBaru > 2) { alertBox.innerText = "Khusus Jalur Mandiri PTN maksimal hanya diperbolehkan memilih 2 Program Studi."; alertBox.classList.remove('hidden'); return; }
+      } else if (selectedJalurUtama === 'SNBT (UTBK)') {
+        if (totalBaru > 4) { alertBox.innerText = "Aturan SNBT: Maksimal hanya diperbolehkan memilih 4 Program Studi."; alertBox.classList.remove('hidden'); return; }
+        const jmlS1 = kandidatSemua.filter(p => p.kategori === 'S1').length;
+        const jmlVokasi = kandidatSemua.filter(p => p.kategori !== 'S1').length;
+        const jmlD3 = kandidatSemua.filter(p => cekApakahD3(p)).length;
+        if (totalBaru === 3 && (jmlS1 === 3 || (jmlVokasi === 3 && jmlD3 < 1))) { alertBox.innerText = "Aturan SNBT (3 Pilihan): Wajib kombinasi S1 & Vokasi, atau 3 Vokasi dengan minimal 1 Diploma Tiga (D3)."; alertBox.classList.remove('hidden'); return; }
+        if (totalBaru === 4 && (jmlS1 > 2 || jmlS1 < 1 || jmlD3 < 1)) { alertBox.innerText = "Aturan SNBT (4 Pilihan): Komposisi wajib 2 S1 + 2 Vokasi (min. 1 D3) ATAU 1 S1 + 3 Vokasi (min. 1 D3)."; alertBox.classList.remove('hidden'); return; }
+      }
+      if (item.kategori === 'S1') pilihanS1.push(item); else pilihanDiploma.push(item);
+      renderTabelProdi(); renderDaftarTerpilih();
+    }
 
-      const ws = XLSX.utils.json_to_sheet(excelData);
-      const colWidths = Object.keys(excelData[0]).map(k => ({ wch: Math.max(k.length + 4, 18) }));
-      ws['!cols'] = colWidths;
+    function hapusProdi(kategori, index) {
+      if (kategori === 'S1') pilihanS1.splice(index, 1); else pilihanDiploma.splice(index, 1);
+      document.getElementById('alertAturan').classList.add('hidden');
+      renderTabelProdi(); renderDaftarTerpilih();
+    }
 
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, "Rekap SIMAPEL");
-      XLSX.writeFile(wb, "Rekap_SIMAPEL_SMAN4Cimahi.xlsx");
+    function resetPilihanPTN() {
+      pilihanS1 = []; pilihanDiploma = [];
+      document.getElementById('alertAturan').classList.add('hidden');
+      renderTabelProdi(); renderDaftarTerpilih();
+    }
+
+    function renderDaftarTerpilih() {
+      document.getElementById('totalPilihanCount').innerText = pilihanS1.length + pilihanDiploma.length;
+      if (selectedJalurUtama === 'SNBP' || selectedJalurUtama === 'Mandiri PTN') {
+        document.getElementById('badgeS1').innerText = `${pilihanS1.length} Terpilih`;
+        document.getElementById('badgeDiploma').innerText = `${pilihanDiploma.length} Terpilih`;
+      } else {
+        document.getElementById('badgeS1').innerText = `${pilihanS1.length} / 2`;
+        document.getElementById('badgeDiploma').innerText = `${pilihanDiploma.length} / 3`;
+      }
+      document.getElementById('listS1').innerHTML = pilihanS1.length === 0 ? "Belum ada pilihan S1." : pilihanS1.map((p, i) => `<div class="bg-white/90 p-3 rounded-xl border border-indigo-200 flex justify-between items-start text-slate-800 shadow-xs"><div><span class="text-[10px] font-bold text-indigo-700 uppercase">Pilihan S1 #${i+1} • ${p.provinsi}</span><p class="font-bold text-slate-900">${p.ptn}</p><p class="text-slate-600">${p.prodi}</p></div><button onclick="hapusProdi('S1', ${i})" class="text-red-500 font-extrabold text-xs ml-2 px-2 py-1 rounded-lg hover:bg-red-50">Hapus</button></div>`).join('');
+      document.getElementById('listDiploma').innerHTML = pilihanDiploma.length === 0 ? "Belum ada pilihan Diploma." : pilihanDiploma.map((p, i) => `<div class="bg-white/90 p-3 rounded-xl border border-teal-200 flex justify-between items-start text-slate-800 shadow-xs"><div><span class="text-[10px] font-bold text-teal-700 uppercase">Pilihan Diploma #${i+1} • ${p.provinsi}</span><p class="font-bold text-slate-900">${p.ptn}</p><p class="text-slate-600">${p.prodi} (${p.jenjangLabel})</p></div><button onclick="hapusProdi('DIPLOMA', ${i})" class="text-red-500 font-extrabold text-xs ml-2 px-2 py-1 rounded-lg hover:bg-red-50">Hapus</button></div>`).join('');
+      const prodiPorto = [...pilihanS1, ...pilihanDiploma].filter(p => p.portofolio);
+      const boxPorto = document.getElementById('boxPortofolio');
+      const btnWaOlahraga = document.getElementById('linkWaPortoOlahraga');
+      const btnWaSeni = document.getElementById('linkWaPortoSeni');
+      if (prodiPorto.length > 0) {
+        boxPorto.classList.remove('hidden');
+        document.getElementById('namaJenisPorto').innerText = prodiPorto.map(p => p.jenisPortofolio).join(', ');
+        const adaOlahraga = prodiPorto.some(p => String(p.jenisPortofolio || '').toLowerCase().includes('olahraga'));
+        const adaSeniLainnya = prodiPorto.some(p => !String(p.jenisPortofolio || '').toLowerCase().includes('olahraga'));
+        if (btnWaOlahraga) btnWaOlahraga.classList.toggle('hidden', !adaOlahraga);
+        if (btnWaSeni) btnWaSeni.classList.toggle('hidden', !adaSeniLainnya);
+      } else {
+        boxPorto.classList.add('hidden');
+        if (btnWaOlahraga) btnWaOlahraga.classList.add('hidden');
+        if (btnWaSeni) btnWaSeni.classList.add('hidden');
+      }
+    }
+
+    function initKedinasanDropdown() {
+      const uniqueInstansi = [...new Set(MASTER_KEDINASAN.map(x => x.instansi))];
+      ['filterInstansiKedinasan', 'filterInstCadangan'].forEach(selId => {
+        const sel = document.getElementById(selId);
+        sel.innerHTML = '<option value="ALL">Semua Instansi / Akademi</option>';
+        uniqueInstansi.forEach(inst => sel.innerHTML += `<option value="${inst}">${inst}</option>`);
+      });
+    }
+
+    function renderTabelKedinasan(target) {
+      const fInst = document.getElementById(target === 'utama' ? 'filterInstansiKedinasan' : 'filterInstCadangan').value;
+      const kw = document.getElementById(target === 'utama' ? 'searchKedinasan' : 'searchKedCadangan').value.toLowerCase().trim();
+      const filtered = MASTER_KEDINASAN.filter(x => (fInst === 'ALL' || x.instansi === fInst) && (!kw || x.instansi.toLowerCase().includes(kw) || x.prodi.toLowerCase().includes(kw)));
+      if (target === 'utama') {
+        document.getElementById('tbodyKedinasan').innerHTML = filtered.map(item => {
+          const terpilih = pilihanKedinasan.some(p => p.id === item.id);
+          return `<tr class="hover:bg-white/80"><td data-label="Instansi" class="p-3 font-bold text-slate-900">${item.instansi}</td><td data-label="Program Studi" class="p-3 text-slate-700">${item.prodi}</td><td data-label="Kementerian" class="p-3"><span class="bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded font-semibold">${item.kementerian}</span></td><td data-label="Aksi" class="p-3 text-center">${terpilih ? `<span class="bg-slate-200 text-slate-600 text-[11px] font-bold px-3 py-1 rounded-lg">Terpilih</span>` : `<button onclick="tambahKedinasan(${item.id})" class="btn-lux-primary text-white text-[11px] font-bold px-3.5 py-1.5 rounded-lg">+ Pilih</button>`}</td></tr>`;
+        }).join('');
+      } else {
+        document.getElementById('tbodyKedCadangan').innerHTML = filtered.map(item => {
+          const terpilih = pilihanCadanganList.some(c => c.key === 'KED_' + item.id);
+          return `<tr class="hover:bg-amber-50/60"><td data-label="Instansi" class="p-2.5 font-bold text-slate-900">${item.instansi}</td><td data-label="Program Studi" class="p-2.5 text-slate-700">${item.prodi}</td><td data-label="Aksi" class="p-2.5 text-center">${terpilih ? `<span class="bg-slate-200 text-slate-600 text-[10px] font-bold px-2.5 py-1 rounded-lg">Terpilih</span>` : `<button onclick="tambahCadangan('KED_${item.id}', '${item.instansi} - ${item.prodi}')" class="btn-lux-primary text-white text-[10px] font-bold px-3 py-1 rounded-lg">+ Pilih</button>`}</td></tr>`;
+        }).join('');
+      }
+    }
+
+    function tambahKedinasan(id) { if (pilihanKedinasan.length >= 2) return alert("Maksimal memilih 2 Instansi Kedinasan / TNI / Polri."); const item = MASTER_KEDINASAN.find(x => x.id === id); if (item) pilihanKedinasan.push(item); renderTabelKedinasan('utama'); renderKedinasanTerpilih(); }
+    function hapusKedinasan(idx) { pilihanKedinasan.splice(idx, 1); renderTabelKedinasan('utama'); renderKedinasanTerpilih(); }
+    function renderKedinasanTerpilih() {
+      document.getElementById('badgeKedinasan').innerText = `${pilihanKedinasan.length} / 2`;
+      document.getElementById('listKedinasanTerpilih').innerHTML = pilihanKedinasan.length === 0 ? "Belum ada instansi yang dipilih." : pilihanKedinasan.map((p, i) => `<div class="bg-white/90 p-3 rounded-xl border border-indigo-200 flex justify-between items-center text-slate-800"><div><strong class="text-indigo-950">${i+1}. ${p.instansi}</strong><p class="text-slate-600">${p.prodi}</p></div><button onclick="hapusKedinasan(${i})" class="text-red-500 font-bold text-xs px-2 py-1 rounded-lg hover:bg-red-50">Hapus</button></div>`).join('');
+    }
+
+    function rebuildDropdownPoltekkes(target) {
+      const wil = document.getElementById(target === 'utama' ? 'filterWilayahPoltekkes' : 'filterWilPolCadangan').value;
+      const sel = document.getElementById(target === 'utama' ? 'filterKampusPoltekkes' : 'filterKamPolCadangan');
+      sel.innerHTML = '<option value="ALL">Semua Poltekkes Kemenkes</option>';
+      KAMPUS_POLTEKKES_LIST.filter(k => wil === 'ALL' || k.wilayah === wil).forEach(k => sel.innerHTML += `<option value="${k.nama}">${k.nama}</option>`);
+      renderTabelPoltekkes(target);
+    }
+
+    function renderTabelPoltekkes(target) {
+      const wil = document.getElementById(target === 'utama' ? 'filterWilayahPoltekkes' : 'filterWilPolCadangan').value;
+      const kampus = document.getElementById(target === 'utama' ? 'filterKampusPoltekkes' : 'filterKamPolCadangan').value;
+      const kw = document.getElementById(target === 'utama' ? 'searchPoltekkes' : 'searchPolCadangan').value.toLowerCase().trim();
+      const filtered = MASTER_POLTEKKES.filter(x => (wil === 'ALL' || x.wilayah === wil) && (kampus === 'ALL' || x.kampus === kampus) && (!kw || x.kampus.toLowerCase().includes(kw) || x.prodi.toLowerCase().includes(kw)));
+      if (target === 'utama') {
+        document.getElementById('tbodyPoltekkes').innerHTML = filtered.slice(0, 100).map(item => {
+          const terpilih = pilihanPoltekkes.some(p => p.id === item.id);
+          return `<tr class="hover:bg-white/80"><td data-label="Poltekkes" class="p-3 font-bold text-slate-900">${item.kampus}</td><td data-label="Program Studi" class="p-3 text-slate-700">${item.prodi}</td><td data-label="Jenjang" class="p-3"><span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-semibold">${item.jenjang}</span></td><td data-label="Aksi" class="p-3 text-center">${terpilih ? `<span class="bg-slate-200 text-slate-600 text-[11px] font-bold px-3 py-1 rounded-lg">Terpilih</span>` : `<button onclick="tambahPoltekkes(${item.id})" class="btn-lux-emerald text-white text-[11px] font-bold px-3.5 py-1.5 rounded-lg">+ Pilih</button>`}</td></tr>`;
+        }).join('');
+      } else {
+        document.getElementById('tbodyPolCadangan').innerHTML = filtered.slice(0, 100).map(item => {
+          const terpilih = pilihanCadanganList.some(c => c.key === 'POL_' + item.id);
+          return `<tr class="hover:bg-amber-50/60"><td data-label="Poltekkes" class="p-2.5 font-bold text-slate-900">${item.kampus}</td><td data-label="Program Studi" class="p-2.5 text-slate-700">${item.prodi} (${item.jenjang})</td><td data-label="Aksi" class="p-2.5 text-center">${terpilih ? `<span class="bg-slate-200 text-slate-600 text-[10px] font-bold px-2.5 py-1 rounded-lg">Terpilih</span>` : `<button onclick="tambahCadangan('POL_${item.id}', '${item.kampus} - ${item.prodi} (${item.jenjang})')" class="btn-lux-primary text-white text-[10px] font-bold px-3 py-1 rounded-lg">+ Pilih</button>`}</td></tr>`;
+        }).join('');
+      }
+    }
+
+    function tambahPoltekkes(id) { if (pilihanPoltekkes.length >= 2) return alert("Maksimal memilih 2 Program Studi Poltekkes Kemenkes."); const item = MASTER_POLTEKKES.find(x => x.id === id); if (item) pilihanPoltekkes.push(item); renderTabelPoltekkes('utama'); renderPoltekkesTerpilih(); }
+    function hapusPoltekkes(idx) { pilihanPoltekkes.splice(idx, 1); renderTabelPoltekkes('utama'); renderPoltekkesTerpilih(); }
+    function renderPoltekkesTerpilih() {
+      document.getElementById('badgePoltekkes').innerText = `${pilihanPoltekkes.length} / 2`;
+      document.getElementById('listPoltekkesTerpilih').innerHTML = pilihanPoltekkes.length === 0 ? "Belum ada prodi Poltekkes yang dipilih." : pilihanPoltekkes.map((p, i) => `<div class="bg-white/90 p-3 rounded-xl border border-emerald-200 flex justify-between items-center text-slate-800"><div><strong class="text-emerald-950">${i+1}. ${p.kampus}</strong><p class="text-slate-600">${p.prodi} (${p.jenjang})</p></div><button onclick="hapusPoltekkes(${i})" class="text-red-500 font-bold text-xs px-2 py-1 rounded-lg hover:bg-red-50">Hapus</button></div>`).join('');
+    }
+
+    function getMaxPilihanCadangan() { return (document.getElementById('selectJalurCadangan')?.value || '') === 'SNBT (UTBK)' ? 4 : 2; }
+    function tambahCadangan(key, label, prodiId) {
+      const jalCad = document.getElementById('selectJalurCadangan')?.value || '';
+      const maxCad = getMaxPilihanCadangan();
+      if (jalCad === 'SNBT (UTBK)' && prodiId) {
+        const item = MASTER_PRODI.find(x => x.id === prodiId);
+        if (item) {
+          const kandidat = [...pilihanCadanganList.map(c => MASTER_PRODI.find(x => x.id === c.prodiId)).filter(Boolean), item];
+          const totalBaru = kandidat.length;
+          if (totalBaru > 4) return alert("Aturan SNBT Cadangan: Maksimal hanya diperbolehkan memilih 4 Program Studi.");
+          const jmlS1 = kandidat.filter(p => p.kategori === 'S1').length;
+          const jmlVokasi = kandidat.filter(p => p.kategori !== 'S1').length;
+          const jmlD3 = kandidat.filter(p => cekApakahD3(p)).length;
+          if (totalBaru === 3 && (jmlS1 === 3 || (jmlVokasi === 3 && jmlD3 < 1))) return alert("Aturan SNBT Cadangan (3 Pilihan): Wajib kombinasi S1 & Vokasi, atau 3 Vokasi dengan minimal 1 Diploma Tiga (D3).");
+          if (totalBaru === 4 && (jmlS1 > 2 || jmlS1 < 1 || jmlD3 < 1)) return alert("Aturan SNBT Cadangan (4 Pilihan): Komposisi wajib 2 S1 + 2 Vokasi (min. 1 D3) ATAU 1 S1 + 3 Vokasi (min. 1 D3).");
+        }
+      } else if (pilihanCadanganList.length >= maxCad) return alert(`Maksimal memilih ${maxCad} target untuk Rencana Cadangan.`);
+      pilihanCadanganList.push({ key: key, label: label, prodiId: prodiId || null });
+      renderCadanganTerpilih(); renderTabelProdiCadangan(); renderTabelKedinasan('cadangan'); renderTabelPoltekkes('cadangan');
+    }
+    function hapusCadangan(idx) {
+      pilihanCadanganList.splice(idx, 1);
+      renderCadanganTerpilih(); renderTabelProdiCadangan(); renderTabelKedinasan('cadangan'); renderTabelPoltekkes('cadangan');
+    }
+    function renderCadanganTerpilih() {
+      const maxCad = getMaxPilihanCadangan();
+      document.getElementById('badgeKuotaCadangan').innerText = `${pilihanCadanganList.length} / ${maxCad} Pilihan`;
+      document.getElementById('listCadanganTerpilih').innerHTML = pilihanCadanganList.length === 0 ? "Belum ada pilihan cadangan yang ditambahkan." : pilihanCadanganList.map((c, i) => `<div class="bg-white/90 p-2.5 rounded-xl border border-amber-300 flex justify-between items-center text-slate-800"><span class="font-semibold">${i+1}. ${c.label}</span><button onclick="hapusCadangan(${i})" class="text-red-500 font-bold text-xs ml-2 px-2 py-1 rounded-lg hover:bg-red-50">Hapus</button></div>`).join('');
+    }
+
+    function kirimData() {
+      const noHp = document.getElementById('inputHP').value.trim();
+      const email = document.getElementById('inputEmail').value.trim();
+      const medsos = document.getElementById('inputMedsos').value.trim();
+      const jalurCadangan = document.getElementById('selectJalurCadangan').value;
+      let detailCadanganStr = "";
+      if (jalurCadangan && jalurCadangan !== 'Bekerja / Wirausaha') {
+        if (jalurCadangan === 'PTS (Swasta)') {
+          const mc1 = document.getElementById('manualCadangan1').value.trim();
+          const mc2 = document.getElementById('manualCadangan2').value.trim();
+          if (!mc1) return alert("Mohon isi minimal Pilihan PTS Cadangan 1!");
+          detailCadanganStr = [mc1, mc2].filter(Boolean).join(" | ");
+        } else {
+          if (pilihanCadanganList.length === 0) return alert(`Kamu memilih Rencana Jalur Cadangan (${jalurCadangan}). Silakan klik "+ Pilih" minimal 1 kampus/jurusan cadangan!`);
+          detailCadanganStr = pilihanCadanganList.map(c => c.label).join(" | ");
+        }
+      }
+      let s1Arr = [], dipArr = [], manualStr = "", butuhPorto = false;
+      if (['SNBP', 'SNBT (UTBK)', 'Mandiri PTN'].includes(selectedJalurUtama)) {
+        const semua = [...pilihanS1, ...pilihanDiploma];
+        if (semua.length === 0) return alert("Pilih minimal 1 Program Studi PTN!");
+        if (selectedJalurUtama === 'SNBP' && semua.length === 2 && !semua.some(p => p.provinsi === 'Jawa Barat')) return alert("Aturan SNBP: Jika memilih 2 program studi, salah satu wajib berada di PTN Provinsi Jawa Barat.");
+        s1Arr = pilihanS1.map(p => `${p.ptn} (${p.provinsi}) - ${p.prodi}`);
+        dipArr = pilihanDiploma.map(p => `${p.ptn} (${p.provinsi}) - ${p.prodi} [${p.jenjangLabel}]`);
+        butuhPorto = semua.some(p => p.portofolio);
+      } else if (selectedJalurUtama === 'Sekolah Kedinasan & TNI/Polri') {
+        if (pilihanKedinasan.length === 0) return alert("Pilih minimal 1 Sekolah Kedinasan / TNI / Polri!");
+        manualStr = pilihanKedinasan.map(k => `${k.instansi} - ${k.prodi}`).join(" | ");
+      } else if (selectedJalurUtama === 'Poltekkes Kemenkes') {
+        if (pilihanPoltekkes.length === 0) return alert("Pilih minimal 1 Kampus & Prodi Poltekkes Kemenkes!");
+        manualStr = pilihanPoltekkes.map(p => `${p.kampus} - ${p.prodi} (${p.jenjang})`).join(" | ");
+      } else {
+        const m1 = document.getElementById('manual1').value.trim();
+        const m2 = document.getElementById('manual2').value.trim();
+        if (!m1) return alert("Isi minimal Pilihan 1 terlebih dahulu!");
+        manualStr = m2 ? `${m1} | ${m2}` : m1;
+      }
+
+      const btn = document.getElementById('btnSubmit');
+      btn.querySelector('span').innerText = "Menyimpan...";
+      btn.disabled = true;
+
+      fetch(API_BASE, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'simpan',
+          data: {
+            nisn: currentSiswa.nisn, nama: currentSiswa.nama, kelas: currentSiswa.kelas,
+            noHp, email, medsos, jalurUtama: selectedJalurUtama, jalurCadangan,
+            s1: s1Arr, diploma: dipArr, manual: manualStr, detailCadangan: detailCadanganStr, butuhPortofolio: butuhPorto
+          }
+        })
+      })
+      .then(r => r.json())
+      .then(res => {
+        document.getElementById('badgeModeSimpan').innerText = res.mode === 'UPDATED' ? "LANGKAH 5 DARI 5 • DATA DIPERBARUI" : "LANGKAH 5 DARI 5 • TERSIMPAN BARU";
+        const isPTN = ['SNBP', 'SNBT (UTBK)', 'Mandiri PTN'].includes(selectedJalurUtama);
+        document.getElementById('ringkasanBukti').innerHTML = `
+          <div class="flex justify-between"><span class="text-slate-500">Nama / NISN:</span><strong>${currentSiswa.nama} (${currentSiswa.nisn})</strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Kelas:</span><strong>${currentSiswa.kelas}</strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Jalur Prioritas Utama:</span><strong class="text-indigo-700">${selectedJalurUtama}</strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Rencana Jalur Cadangan:</span><strong>${jalurCadangan || '-'}</strong></div>
+          ${detailCadanganStr ? `<div><span class="text-slate-500 block text-xs mt-1">Pilihan Cadangan:</span><strong class="text-amber-700">${detailCadanganStr}</strong></div>` : ''}
+          <hr class="my-2 border-indigo-100">
+          ${isPTN ? `<div><span class="text-slate-500 block text-xs">Pilihan Sarjana (S1):</span><strong>${s1Arr.length ? s1Arr.join('<br>') : '-'}</strong></div><div class="mt-2"><span class="text-slate-500 block text-xs">Pilihan Diploma (D3/D4):</span><strong>${dipArr.length ? dipArr.join('<br>') : '-'}</strong></div>` : `<div><span class="text-slate-500 block text-xs">Pilihan Utama:</span><strong>${manualStr}</strong></div>`}
+        `;
+        goToPage(5);
+      })
+      .catch(err => {
+        btn.querySelector('span').innerText = "Simpan & Kirim Data";
+        btn.disabled = false;
+        alert("Gagal menyimpan data. Silakan coba lagi.");
+        console.error(err);
+      });
     }
   </script>
 </body>
